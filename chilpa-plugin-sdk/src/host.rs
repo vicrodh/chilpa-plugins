@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 /// costs a second request, so the first buffer is generous: memory that is
 /// never touched costs nothing.
 #[cfg(target_arch = "wasm32")]
-const FIRST_ROOM: usize = 2 * 1024 * 1024;
+const FIRST_ROOM: usize = 4 * 1024 * 1024;
 
 /// How important a log line is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

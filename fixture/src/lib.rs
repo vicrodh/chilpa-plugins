@@ -14,6 +14,7 @@
 //!   genres/          a folder
 //!     genre:jazz/    a folder with two live items
 //!   long/            three pages of two items, by cursor
+//!   show/            a folder of two finite items with a length and a date
 //!   live:one         a live item
 //!   file:one         a finite item
 //!   hls:one          an item that says it cannot be played
@@ -23,7 +24,7 @@
 //! ```
 
 use chilpa_plugin_sdk::api::{
-    Browse, Delivery, Entry, EntryKind, Listing, Quality, Query, RemoteTrack, Resolve, Results,
+    Browse, Delivery, Entry, Fact, EntryKind, Listing, Quality, Query, RemoteTrack, Resolve, Results,
     Stream,
 };
 use chilpa_plugin_sdk::{host, plugin};
@@ -82,6 +83,7 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 Entry { kind: EntryKind::Search, ..folder("search", "Search") },
                 folder("genres", "Genres"),
                 folder("long", "Long"),
+                Entry { subtitle: "Somebody".into(), description: "A show about nothing.".into(), ..folder("show", "A Show") },
                 item("live:one", "Live One", true),
                 item("file:one", "First Song", false),
                 Entry {
@@ -107,7 +109,14 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
         },
         "genre:jazz" => Listing {
             title: "Jazz".into(),
-            entries: vec![item("live:one", "Live One", true), item("live:two", "Live Two", true)],
+            entries: vec![
+                Entry {
+                    subtitle: "Somewhere".into(),
+                    facts: vec![Fact::new("Country", "Somewhere"), Fact::new("Codec", "WAV")],
+                    ..item("live:one", "Live One", true)
+                },
+                item("live:two", "Live Two", true),
+            ],
             next: None,
         },
         "long" => {
@@ -124,6 +133,21 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 next: (page < 2).then(|| (page + 1).to_string()),
             }
         }
+        "show" => Listing {
+            title: "A Show".into(),
+            entries: ["one", "two"]
+                .into_iter()
+                .enumerate()
+                .map(|(n, name)| Entry {
+                    subtitle: "A Show".into(),
+                    duration_ms: 2_000,
+                    published_at: Some(1_700_000_000 + n as i64 * 86_400),
+                    description: format!("What happens in episode {name}."),
+                    ..item(&format!("ep:{name}"), &format!("Episode {name}"), false)
+                })
+                .collect(),
+            next: None,
+        },
         "hostile:loop" => Listing {
             title: "Loop".into(),
             entries: vec![item("file:one", "First Song", false)],
@@ -158,6 +182,15 @@ pub fn resolve(ask: Resolve) -> Result<Stream, String> {
             url: format!("{}/live/{}.wav", base(), &id[5..]),
             codec: Some("wav".into()),
             quality: Quality { codec: Some("wav".into()), ..Quality::default() },
+            ..Stream::default()
+        });
+    }
+    if let Some(name) = id.strip_prefix("ep:") {
+        // A whole file with a beginning and an end, which is seeked and
+        // resumed. Nothing is asked: the id says where it is.
+        return Ok(Stream {
+            url: format!("{}/episodes/{name}.wav", base()),
+            codec: Some("wav".into()),
             ..Stream::default()
         });
     }

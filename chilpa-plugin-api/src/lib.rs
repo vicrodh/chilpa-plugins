@@ -51,6 +51,9 @@ pub mod op {
 /// filling Chilpa's memory. It is trimmed and things move on.
 pub const MAX_PER_REPLY: usize = 500;
 
+/// How many facts an entry carries, at most.
+pub const MAX_FACTS: usize = 24;
+
 /// What a plugin is asked when searching.
 #[derive(Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub struct Query {
@@ -412,6 +415,31 @@ pub struct Entry {
     pub playable: bool,
     #[serde(default)]
     pub why_not: String,
+    /// What it is about, in a paragraph: an episode's notes, a show's
+    /// blurb. Plain text.
+    #[serde(default)]
+    pub description: String,
+    /// What else is known about it, as short labelled lines for a page of
+    /// its own: where a station is from, what it broadcasts in.
+    #[serde(default)]
+    pub facts: Vec<Fact>,
+}
+
+/// One labelled line about an entry. The plugin words the label, in the
+/// language it was asked in.
+#[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub struct Fact {
+    pub label: String,
+    pub value: String,
+    /// Where the value leads, when it is a page that can be opened.
+    #[serde(default)]
+    pub url: Option<String>,
+}
+
+impl Fact {
+    pub fn new(label: &str, value: &str) -> Self {
+        Self { label: label.to_string(), value: value.to_string(), url: None }
+    }
 }
 
 fn yes() -> bool {
@@ -448,6 +476,10 @@ impl Listing {
     pub fn clean(mut self, asked: Option<&str>) -> Self {
         self.entries.retain(Entry::usable);
         self.entries.truncate(MAX_PER_REPLY);
+        for entry in &mut self.entries {
+            entry.facts.retain(|f| !f.label.trim().is_empty() && !f.value.trim().is_empty());
+            entry.facts.truncate(MAX_FACTS);
+        }
         let stuck = match self.next.as_deref() {
             None => false,
             Some(n) => n.trim().is_empty() || Some(n) == asked || self.entries.is_empty(),
@@ -544,5 +576,19 @@ mod tests {
             .collect();
         let l = Listing { entries, ..Default::default() }.clean(None);
         assert_eq!(l.entries.len(), MAX_PER_REPLY);
+    }
+
+    #[test]
+    fn an_entry_keeps_its_facts_that_say_something() {
+        let entry = Entry {
+            id: "a".into(),
+            title: "One".into(),
+            facts: vec![Fact::new("Country", "Mexico"), Fact::new("", "x"), Fact::new("Votes", " ")],
+            ..Default::default()
+        };
+        let l = Listing { entries: vec![entry], ..Default::default() }.clean(None);
+        assert_eq!(l.entries[0].facts, [Fact::new("Country", "Mexico")]);
+        let read: Entry = serde_json::from_str(r#"{"id":"a","title":"One"}"#).unwrap();
+        assert!(read.facts.is_empty() && read.description.is_empty(), "both are optional");
     }
 }
