@@ -24,7 +24,7 @@
 //! ```
 
 use chilpa_plugin_sdk::api::{
-    Browse, Delivery, Entry, Fact, EntryKind, Listing, Quality, Query, RemoteTrack, Resolve, Results,
+    Browse, Column, Delivery, Entry, Fact, EntryKind, Listing, Quality, Query, RemoteTrack, Resolve, Results,
     Stream,
 };
 use chilpa_plugin_sdk::{host, plugin};
@@ -77,6 +77,20 @@ fn folder(id: &str, title: &str) -> Entry {
 
 pub fn browse(ask: Browse) -> Result<Listing, String> {
     let listing = match ask.at.as_str() {
+        // Narrowed by its one column: only the live items, or only the files.
+        // "All" comes as an empty pick, which is the whole root.
+        "" if ask.picks.get("kind").is_some_and(|k| !k.is_empty()) => {
+            let live = ask.picks.get("kind").map(String::as_str) == Some("live");
+            Listing {
+                title: "Fixture".into(),
+                entries: vec![item("live:one", "Live One", true), item("live:two", "Live Two", true), item("file:one", "First Song", false)]
+                    .into_iter()
+                    .filter(|e| e.live == live)
+                    .collect(),
+                next: None,
+                columns: Vec::new(),
+            }
+        }
         "" => Listing {
             title: "Fixture".into(),
             entries: vec![
@@ -93,6 +107,15 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 },
             ],
             next: None,
+            columns: vec![Column {
+                id: "kind".into(),
+                title: "Kind".into(),
+                entries: vec![
+                    Entry { subtitle: "2".into(), ..folder("live", "Live") },
+                    Entry { subtitle: "1".into(), ..folder("file", "Files") },
+                ],
+                preset: None,
+            }],
         },
         "search" => {
             let text = ask.text.unwrap_or_default().to_lowercase();
@@ -100,12 +123,13 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 .into_iter()
                 .filter(|e| !text.is_empty() && e.title.to_lowercase().contains(&text))
                 .collect();
-            Listing { title: "Search".into(), entries, next: None }
+            Listing { title: "Search".into(), entries, ..Listing::default() }
         }
         "genres" => Listing {
             title: "Genres".into(),
             entries: vec![folder("genre:jazz", "Jazz")],
             next: None,
+            columns: Vec::new(),
         },
         "genre:jazz" => Listing {
             title: "Jazz".into(),
@@ -118,6 +142,7 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 item("live:two", "Live Two", true),
             ],
             next: None,
+            columns: Vec::new(),
         },
         "long" => {
             let page: usize = ask.cursor.as_deref().and_then(|c| c.parse().ok()).unwrap_or(0);
@@ -131,6 +156,7 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 title: "Long".into(),
                 entries,
                 next: (page < 2).then(|| (page + 1).to_string()),
+                columns: Vec::new(),
             }
         }
         "show" => Listing {
@@ -147,21 +173,25 @@ pub fn browse(ask: Browse) -> Result<Listing, String> {
                 })
                 .collect(),
             next: None,
+            columns: Vec::new(),
         },
         "hostile:loop" => Listing {
             title: "Loop".into(),
             entries: vec![item("file:one", "First Song", false)],
             next: Some(ask.cursor.unwrap_or_else(|| "same".into())),
+            columns: Vec::new(),
         },
         "hostile:blank" => Listing {
             title: "Blank".into(),
             entries: vec![item("", "No id", false), item("x", "  ", false), item("ok", "Fine", false)],
             next: None,
+            columns: Vec::new(),
         },
         "hostile:huge" => Listing {
             title: "Huge".into(),
             entries: (0..5000).map(|n| item(&format!("file:{n}"), "Many", false)).collect(),
             next: None,
+            columns: Vec::new(),
         },
         other => return Err(format!("there is no \"{other}\" here")),
     };

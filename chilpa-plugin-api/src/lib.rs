@@ -18,6 +18,7 @@
 //!    fields and no endless lists.
 
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 /// The operations a plugin can export.
 ///
@@ -361,6 +362,10 @@ pub struct Browse {
     /// is told which language to answer in. Empty means it is not known.
     #[serde(default)]
     pub language: String,
+    /// What the listener picked in the columns of the root, by column id:
+    /// the id of the entry picked. Only the root is asked with picks.
+    #[serde(default)]
+    pub picks: BTreeMap<String, String>,
 }
 
 impl Browse {
@@ -453,6 +458,36 @@ impl Entry {
     }
 }
 
+/// How many columns a root can be narrowed by.
+pub const MAX_COLUMNS: usize = 4;
+
+/// One way to narrow the root of a source: its countries, its languages.
+///
+/// A source too large to walk folder by folder offers a few of these with
+/// its root listing. The window shows them side by side, the listener picks
+/// in any of them, and the root is asked again with every pick; its entries
+/// are then what matches all of them. A column does not depend on the
+/// others: one the source cannot narrow by the rest is offered whole.
+#[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub struct Column {
+    pub id: String,
+    pub title: String,
+    /// What can be picked. An entry's `id` is what goes back in `picks`,
+    /// and its `subtitle` says how much there is behind it.
+    #[serde(default)]
+    pub entries: Vec<Entry>,
+    /// What counts as picked until the listener picks something else: the
+    /// root without picks was answered as if it were.
+    #[serde(default)]
+    pub preset: Option<String>,
+}
+
+impl Column {
+    pub fn usable(&self) -> bool {
+        !self.id.trim().is_empty() && !self.title.trim().is_empty() && !self.entries.is_empty()
+    }
+}
+
 /// What a plugin answers when it is browsed.
 #[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
 pub struct Listing {
@@ -464,6 +499,11 @@ pub struct Listing {
     /// What to send as `cursor` to get what follows. `None` is the end.
     #[serde(default)]
     pub next: Option<String>,
+    /// The columns the root can be narrowed by. Sent with the root's first
+    /// listing, the one asked with no picks and no cursor; the window keeps
+    /// them while the listener picks.
+    #[serde(default)]
+    pub columns: Vec<Column>,
 }
 
 impl Listing {
@@ -480,6 +520,15 @@ impl Listing {
             entry.facts.retain(|f| !f.label.trim().is_empty() && !f.value.trim().is_empty());
             entry.facts.truncate(MAX_FACTS);
         }
+        for column in &mut self.columns {
+            column.entries.retain(Entry::usable);
+            column.entries.truncate(MAX_PER_REPLY);
+            if column.preset.as_ref().is_some_and(|p| !column.entries.iter().any(|e| &e.id == p)) {
+                column.preset = None;
+            }
+        }
+        self.columns.retain(Column::usable);
+        self.columns.truncate(MAX_COLUMNS);
         let stuck = match self.next.as_deref() {
             None => false,
             Some(n) => n.trim().is_empty() || Some(n) == asked || self.entries.is_empty(),
@@ -557,6 +606,7 @@ mod tests {
             title: "Top".into(),
             entries: vec![entry("a", "One"), entry("", "No id"), entry("b", " ")],
             next: Some("2".into()),
+            ..Default::default()
         };
         let cleaned = l.clone().clean(Some("1"));
         assert_eq!(cleaned.entries.len(), 1);
@@ -590,5 +640,37 @@ mod tests {
         assert_eq!(l.entries[0].facts, [Fact::new("Country", "Mexico")]);
         let read: Entry = serde_json::from_str(r#"{"id":"a","title":"One"}"#).unwrap();
         assert!(read.facts.is_empty() && read.description.is_empty(), "both are optional");
+    }
+
+    #[test]
+    fn a_root_keeps_the_columns_that_can_be_picked_from() {
+        let entry = |id: &str| Entry { id: id.into(), title: id.to_uppercase(), ..Default::default() };
+        let column = |id: &str, entries: Vec<Entry>, preset: Option<&str>| Column {
+            id: id.into(),
+            title: id.into(),
+            entries,
+            preset: preset.map(str::to_string),
+        };
+        let l = Listing {
+            columns: vec![
+                column("country", vec![entry("mx"), entry("")], Some("mx")),
+                column("empty", vec![], None),
+                column("language", vec![entry("es")], Some("nowhere")),
+                column("a", vec![entry("1")], None),
+                column("b", vec![entry("1")], None),
+                column("c", vec![entry("1")], None),
+            ],
+            ..Default::default()
+        }
+        .clean(None);
+        assert_eq!(l.columns.len(), MAX_COLUMNS);
+        assert_eq!(l.columns[0].entries.len(), 1, "an entry with no id is not one to pick");
+        assert_eq!(l.columns[0].preset.as_deref(), Some("mx"));
+        assert_eq!(l.columns[1].id, "language", "a column with nothing to pick is dropped");
+        assert_eq!(l.columns[1].preset, None, "a preset that is not one of its entries is dropped");
+
+        let asked: Browse = serde_json::from_str(r#"{"at":"","picks":{"country":"mx"}}"#).unwrap();
+        assert_eq!(asked.picks.get("country").map(String::as_str), Some("mx"));
+        assert!(serde_json::from_str::<Browse>(r#"{"at":""}"#).unwrap().picks.is_empty());
     }
 }
