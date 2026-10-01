@@ -1,0 +1,216 @@
+//! A plugin with fixed answers.
+//!
+//! It exists so a host can be tested against a module compiled from Rust
+//! with the SDK, not one written by hand in wasm text. Nothing here reaches
+//! a real service: the one request it makes goes to `fixture.test`, which
+//! the test host answers.
+//!
+//! The tree it lets itself be browsed as:
+//!
+//! ```text
+//! (root)
+//!   search           a place to type
+//!   genres/          a folder
+//!     genre:jazz/    a folder with two live items
+//!   long/            three pages of two items, by cursor
+//!   live:one         a live item
+//!   file:one         a finite item
+//!   hls:one          an item that says it cannot be played
+//! hostile:loop       a `next` that never changes
+//! hostile:blank      entries with no id or no title
+//! hostile:huge       far more entries than fit
+//! ```
+
+use chilpa_plugin_sdk::api::{
+    Browse, Delivery, Entry, EntryKind, Listing, Quality, Query, RemoteTrack, Resolve, Results,
+    Stream,
+};
+use chilpa_plugin_sdk::{host, plugin};
+
+fn track(id: &str, title: &str) -> RemoteTrack {
+    RemoteTrack {
+        external_id: id.to_string(),
+        title: title.to_string(),
+        artist: "Fixture".to_string(),
+        duration_ms: 180_000,
+        ..RemoteTrack::default()
+    }
+}
+
+pub fn search(query: Query) -> Result<Results, String> {
+    let text = query.text.to_lowercase();
+    let tracks = [track("file:one", "First Song"), track("file:two", "Second Song")]
+        .into_iter()
+        .filter(|t| t.title.to_lowercase().contains(&text))
+        .take(query.limit)
+        .collect();
+    Ok(Results { tracks, ..Results::default() })
+}
+
+fn item(id: &str, title: &str, live: bool) -> Entry {
+    Entry {
+        id: id.to_string(),
+        title: title.to_string(),
+        kind: EntryKind::Item,
+        live,
+        duration_ms: if live { 0 } else { 180_000 },
+        playable: true,
+        ..Entry::default()
+    }
+}
+
+fn folder(id: &str, title: &str) -> Entry {
+    Entry { id: id.to_string(), title: title.to_string(), playable: true, ..Entry::default() }
+}
+
+pub fn browse(ask: Browse) -> Result<Listing, String> {
+    let listing = match ask.at.as_str() {
+        "" => Listing {
+            title: "Fixture".into(),
+            entries: vec![
+                Entry { kind: EntryKind::Search, ..folder("search", "Search") },
+                folder("genres", "Genres"),
+                folder("long", "Long"),
+                item("live:one", "Live One", true),
+                item("file:one", "First Song", false),
+                Entry {
+                    playable: false,
+                    why_not: "it is only offered as HLS".into(),
+                    ..item("hls:one", "Segmented", true)
+                },
+            ],
+            next: None,
+        },
+        "search" => {
+            let text = ask.text.unwrap_or_default().to_lowercase();
+            let entries = [item("live:one", "Live One", true), item("live:two", "Live Two", true)]
+                .into_iter()
+                .filter(|e| !text.is_empty() && e.title.to_lowercase().contains(&text))
+                .collect();
+            Listing { title: "Search".into(), entries, next: None }
+        }
+        "genres" => Listing {
+            title: "Genres".into(),
+            entries: vec![folder("genre:jazz", "Jazz")],
+            next: None,
+        },
+        "genre:jazz" => Listing {
+            title: "Jazz".into(),
+            entries: vec![item("live:one", "Live One", true), item("live:two", "Live Two", true)],
+            next: None,
+        },
+        "long" => {
+            let page: usize = ask.cursor.as_deref().and_then(|c| c.parse().ok()).unwrap_or(0);
+            let entries = (0..2)
+                .map(|i| {
+                    let n = page * 2 + i;
+                    item(&format!("file:long-{n}"), &format!("Long {n}"), false)
+                })
+                .collect();
+            Listing {
+                title: "Long".into(),
+                entries,
+                next: (page < 2).then(|| (page + 1).to_string()),
+            }
+        }
+        "hostile:loop" => Listing {
+            title: "Loop".into(),
+            entries: vec![item("file:one", "First Song", false)],
+            next: Some(ask.cursor.unwrap_or_else(|| "same".into())),
+        },
+        "hostile:blank" => Listing {
+            title: "Blank".into(),
+            entries: vec![item("", "No id", false), item("x", "  ", false), item("ok", "Fine", false)],
+            next: None,
+        },
+        "hostile:huge" => Listing {
+            title: "Huge".into(),
+            entries: (0..5000).map(|n| item(&format!("file:{n}"), "Many", false)).collect(),
+            next: None,
+        },
+        other => return Err(format!("there is no \"{other}\" here")),
+    };
+    Ok(listing)
+}
+
+pub fn resolve(ask: Resolve) -> Result<Stream, String> {
+    let id = ask.external_id.as_str();
+    if id.starts_with("hls:") {
+        return Ok(Stream {
+            url: "https://fixture.test/segmented.m3u8".into(),
+            delivery: Delivery::Hls,
+            ..Stream::default()
+        });
+    }
+    if id.starts_with("live:") {
+        return Ok(Stream {
+            url: format!("https://fixture.test/{}.mp3", &id[5..]),
+            codec: Some("mp3".into()),
+            quality: Quality { codec: Some("mp3".into()), ..Quality::default() },
+            ..Stream::default()
+        });
+    }
+    if let Some(name) = id.strip_prefix("file:") {
+        // The address comes from the "service", so a test can hand out
+        // whatever it likes, and count how many times it was asked.
+        let reply = host::get(&format!("https://fixture.test/where/{}", host::encode(name)))?;
+        let url = reply.body.trim().to_string();
+        let asked = host::store_get("resolved").map(|v| v.len()).unwrap_or(0);
+        host::store_set("resolved", &vec![b'.'; asked + 1]);
+        return Ok(Stream {
+            url,
+            codec: Some("flac".into()),
+            // Short lived on purpose: a queue that outlives it has to ask again.
+            expires_at: Some(host::now() + 60),
+            ..Stream::default()
+        });
+    }
+    Err(format!("\"{id}\" is not something I gave out"))
+}
+
+plugin! {
+    api_version: 1,
+    chilpa_search => search,
+    chilpa_browse => browse,
+    chilpa_resolver => resolve,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chilpa_plugin_sdk::testing;
+
+    #[test]
+    fn the_root_offers_a_search_folders_and_items() {
+        let root = browse(Browse::root()).unwrap();
+        assert_eq!(root.entries[0].kind, EntryKind::Search);
+        assert!(root.entries.iter().any(|e| e.kind == EntryKind::Folder));
+        assert!(root.entries.iter().any(|e| e.kind == EntryKind::Item && e.live));
+    }
+
+    #[test]
+    fn a_long_folder_is_walked_by_cursor_to_its_end() {
+        let mut cursor = None;
+        let mut seen = Vec::new();
+        loop {
+            let page = browse(Browse { cursor: cursor.clone(), ..Browse::at("long") }).unwrap();
+            seen.extend(page.entries.into_iter().map(|e| e.id));
+            match page.next {
+                Some(next) => cursor = Some(next),
+                None => break,
+            }
+        }
+        assert_eq!(seen.len(), 6);
+    }
+
+    #[test]
+    fn a_file_is_resolved_by_asking_and_expires() {
+        testing::reset();
+        testing::set_clock(1000);
+        testing::answer("https://fixture.test/where/one", 200, "https://fixture.test/one.flac\n");
+        let stream = resolve(Resolve::new("file:one")).unwrap();
+        assert_eq!(stream.url, "https://fixture.test/one.flac");
+        assert_eq!(stream.expires_at, Some(1060));
+        assert_eq!(testing::asked().len(), 1);
+    }
+}

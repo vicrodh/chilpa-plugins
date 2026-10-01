@@ -40,6 +40,9 @@ pub mod op {
     /// account (`own_account`) is the one with something to delete here;
     /// for the rest it is a no-op.
     pub const REVOKE: &str = "chilpa_revoke";
+    /// Walk the source's own tree. [`super::Browse`] in, [`super::Listing`]
+    /// out.
+    pub const BROWSE: &str = "chilpa_browse";
 }
 
 /// How much is accepted from a single reply, per kind of entity.
@@ -332,6 +335,130 @@ impl Stream {
     }
 }
 
+/// Where in a source's tree Chilpa is standing, and what it asks to see.
+///
+/// A source that is browsed is a tree only the plugin knows the shape of:
+/// countries and genres for one, shows and their episodes for another.
+/// Chilpa walks it without understanding it, one listing at a time.
+#[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub struct Browse {
+    /// The id of the entry being opened. Empty is the root.
+    #[serde(default)]
+    pub at: String,
+    /// What the previous listing of this same place gave as `next`. `None`
+    /// asks for the beginning.
+    #[serde(default)]
+    pub cursor: Option<String>,
+    /// What the user typed, when `at` is an entry of kind
+    /// [`EntryKind::Search`].
+    #[serde(default)]
+    pub text: Option<String>,
+    /// The language the window speaks, as a two letter code. A plugin words
+    /// its own folders ("By country") and has no catalog but its own, so it
+    /// is told which language to answer in. Empty means it is not known.
+    #[serde(default)]
+    pub language: String,
+}
+
+impl Browse {
+    pub fn root() -> Self {
+        Self::default()
+    }
+
+    pub fn at(id: &str) -> Self {
+        Self { at: id.to_string(), ..Self::default() }
+    }
+}
+
+/// What an entry of a listing is, which is what a click on it does.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EntryKind {
+    /// It opens: browsing at its id gives another listing.
+    #[default]
+    Folder,
+    /// It sounds: its id is resolved through [`op::RESOLVER`].
+    Item,
+    /// A place to type. Browsing at its id with a `text` gives the matches.
+    Search,
+}
+
+/// One line of a listing.
+#[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub struct Entry {
+    /// What the plugin wants back to open or resolve this entry. Chilpa
+    /// never reads into it.
+    pub id: String,
+    pub title: String,
+    #[serde(default)]
+    pub subtitle: String,
+    #[serde(default)]
+    pub image_url: Option<String>,
+    #[serde(default)]
+    pub kind: EntryKind,
+    /// True for something with no end and no seeking, like a station.
+    #[serde(default)]
+    pub live: bool,
+    /// Zero when it is not known, or when it is live.
+    #[serde(default)]
+    pub duration_ms: u64,
+    /// When it came out, in unix seconds.
+    #[serde(default)]
+    pub published_at: Option<i64>,
+    /// False when the plugin already knows Chilpa cannot play it. It is
+    /// still listed, with `why_not` saying the reason: an entry that
+    /// vanishes is worse than one that explains itself.
+    #[serde(default = "yes")]
+    pub playable: bool,
+    #[serde(default)]
+    pub why_not: String,
+}
+
+fn yes() -> bool {
+    true
+}
+
+impl Entry {
+    /// True if it has the minimum to be shown and asked for again.
+    pub fn usable(&self) -> bool {
+        !self.id.trim().is_empty() && !self.title.trim().is_empty()
+    }
+}
+
+/// What a plugin answers when it is browsed.
+#[derive(Clone, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub struct Listing {
+    /// What the place is called, for the header.
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub entries: Vec<Entry>,
+    /// What to send as `cursor` to get what follows. `None` is the end.
+    #[serde(default)]
+    pub next: Option<String>,
+}
+
+impl Listing {
+    /// Drops what is no good and trims what is too much, like
+    /// [`Results::clean`].
+    ///
+    /// `asked` is the cursor this listing answers. A `next` equal to it
+    /// would send Chilpa round the same page forever, so it is dropped; so
+    /// is an empty one, and one on a page that brought nothing.
+    pub fn clean(mut self, asked: Option<&str>) -> Self {
+        self.entries.retain(Entry::usable);
+        self.entries.truncate(MAX_PER_REPLY);
+        let stuck = match self.next.as_deref() {
+            None => false,
+            Some(n) => n.trim().is_empty() || Some(n) == asked || self.entries.is_empty(),
+        };
+        if stuck {
+            self.next = None;
+        }
+        self
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -375,5 +502,47 @@ mod tests {
         let r = r.clean();
         assert_eq!(r.tracks.len(), 1, "only the one that works");
         assert_eq!(r.albums.len(), MAX_PER_REPLY, "the rest is trimmed");
+    }
+
+    #[test]
+    fn an_entry_is_playable_unless_it_says_otherwise() {
+        let l: Listing = serde_json::from_str(
+            r#"{"title":"Top","entries":[
+                {"id":"a","title":"One","kind":"item","live":true},
+                {"id":"b","title":"Two","kind":"item","playable":false,"why_not":"HLS"},
+                {"id":"c","title":"Three"}]}"#,
+        )
+        .unwrap();
+        assert!(l.entries[0].playable && l.entries[0].live);
+        assert!(!l.entries[1].playable);
+        assert_eq!(l.entries[2].kind, EntryKind::Folder, "a folder unless it says otherwise");
+    }
+
+    #[test]
+    fn a_listing_drops_what_cannot_be_shown_and_a_cursor_that_goes_nowhere() {
+        let entry = |id: &str, title: &str| Entry { id: id.into(), title: title.into(), ..Default::default() };
+        let l = Listing {
+            title: "Top".into(),
+            entries: vec![entry("a", "One"), entry("", "No id"), entry("b", " ")],
+            next: Some("2".into()),
+        };
+        let cleaned = l.clone().clean(Some("1"));
+        assert_eq!(cleaned.entries.len(), 1);
+        assert_eq!(cleaned.next.as_deref(), Some("2"));
+
+        assert_eq!(l.clone().clean(Some("2")).next, None, "the same cursor again is a loop");
+        let empty = Listing { next: Some("2".into()), ..Default::default() };
+        assert_eq!(empty.clean(None).next, None, "a page with nothing has no next");
+        let blank = Listing { next: Some(" ".into()), ..l };
+        assert_eq!(blank.clean(None).next, None);
+    }
+
+    #[test]
+    fn a_listing_is_trimmed_to_what_fits() {
+        let entries = (0..MAX_PER_REPLY + 50)
+            .map(|i| Entry { id: i.to_string(), title: "x".into(), ..Default::default() })
+            .collect();
+        let l = Listing { entries, ..Default::default() }.clean(None);
+        assert_eq!(l.entries.len(), MAX_PER_REPLY);
     }
 }
