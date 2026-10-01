@@ -3,7 +3,8 @@
 //! It exists so a host can be tested against a module compiled from Rust
 //! with the SDK, not one written by hand in wasm text. Nothing here reaches
 //! a real service: the one request it makes goes to `fixture.test`, which
-//! the test host answers.
+//! the test host answers. A test that wants what it resolves to really be
+//! opened writes another address under `base` in the plugin's store.
 //!
 //! The tree it lets itself be browsed as:
 //!
@@ -26,6 +27,16 @@ use chilpa_plugin_sdk::api::{
     Stream,
 };
 use chilpa_plugin_sdk::{host, plugin};
+
+/// Where the pretend service lives. `fixture.test` unless the store says
+/// otherwise.
+fn base() -> String {
+    host::store_get("base")
+        .and_then(|bytes| String::from_utf8(bytes).ok())
+        .map(|base| base.trim().trim_end_matches('/').to_string())
+        .filter(|base| !base.is_empty())
+        .unwrap_or_else(|| "https://fixture.test".to_string())
+}
 
 fn track(id: &str, title: &str) -> RemoteTrack {
     RemoteTrack {
@@ -137,23 +148,23 @@ pub fn resolve(ask: Resolve) -> Result<Stream, String> {
     let id = ask.external_id.as_str();
     if id.starts_with("hls:") {
         return Ok(Stream {
-            url: "https://fixture.test/segmented.m3u8".into(),
+            url: format!("{}/segmented.m3u8", base()),
             delivery: Delivery::Hls,
             ..Stream::default()
         });
     }
     if id.starts_with("live:") {
         return Ok(Stream {
-            url: format!("https://fixture.test/{}.mp3", &id[5..]),
-            codec: Some("mp3".into()),
-            quality: Quality { codec: Some("mp3".into()), ..Quality::default() },
+            url: format!("{}/live/{}.wav", base(), &id[5..]),
+            codec: Some("wav".into()),
+            quality: Quality { codec: Some("wav".into()), ..Quality::default() },
             ..Stream::default()
         });
     }
     if let Some(name) = id.strip_prefix("file:") {
         // The address comes from the "service", so a test can hand out
         // whatever it likes, and count how many times it was asked.
-        let reply = host::get(&format!("https://fixture.test/where/{}", host::encode(name)))?;
+        let reply = host::get(&format!("{}/where/{}", base(), host::encode(name)))?;
         let url = reply.body.trim().to_string();
         let asked = host::store_get("resolved").map(|v| v.len()).unwrap_or(0);
         host::store_set("resolved", &vec![b'.'; asked + 1]);
@@ -212,5 +223,14 @@ mod tests {
         assert_eq!(stream.url, "https://fixture.test/one.flac");
         assert_eq!(stream.expires_at, Some(1060));
         assert_eq!(testing::asked().len(), 1);
+    }
+
+    #[test]
+    fn a_live_item_resolves_under_the_base_the_store_names() {
+        testing::reset();
+        assert_eq!(resolve(Resolve::new("live:one")).unwrap().url, "https://fixture.test/live/one.wav");
+        host::store_set("base", b"http://127.0.0.1:9/\n");
+        assert_eq!(resolve(Resolve::new("live:one")).unwrap().url, "http://127.0.0.1:9/live/one.wav");
+        assert!(testing::asked().is_empty(), "a live item asks the network for nothing");
     }
 }
