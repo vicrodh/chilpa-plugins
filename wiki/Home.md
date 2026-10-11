@@ -6,7 +6,7 @@ against their source before release. I check the host code before treating a doc
 as supported by a particular Chilpa build.
 
 I reviewed the runtime and manifest guidance against Chilpa host
-`1cce7299` and SDK `b9207eb` on 2026-10-11. Optional process contracts
+`1cce7299` and the `protocol-4` SDK on 2026-10-11. Optional process contracts
 need their own host check for the build being targeted.
 
 | I need | I read |
