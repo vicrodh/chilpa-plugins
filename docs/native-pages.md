@@ -1,5 +1,10 @@
 # Native catalog pages
 
+This contract is for JSON-RPC process plugins. It does not add exports to the
+Rust WASM SDK. I check the target host's `pages` negotiation and `page.get`
+handling before advertising it. The wiki's `Native-Plugins.md` is the
+starting point for a new process plugin.
+
 I advertise `capabilities.pages: true` in `initialize` to supply native pages. The host renders the documents with its album grids, artist portraits, track lists and navigation. References stay opaque to the host.
 
 I can supply optional `capabilities.navigation` titles in `initialize`, for example

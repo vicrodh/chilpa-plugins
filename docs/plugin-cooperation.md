@@ -1,5 +1,10 @@
 # Cooperating native plugins
 
+This contract is for JSON-RPC process plugins. It does not give a WASM module
+access to other plugins. I check the target host's broker and permissions
+before using an operation. The wiki's `Native-Plugins.md` explains the
+process transport.
+
 I expose catalog metadata and playlist creation through the host. A plugin never opens another plugin's storage, receives its account credentials, or invokes arbitrary peer methods.
 
 A process manifest declares `plugins_read` for other enabled catalogs, `library_read` for local metadata, and `playlists_write` for import outputs. Installation shows these permissions alongside the plugin description. Existing plugins need no new permission to answer their existing `search` and `page.action` methods.
