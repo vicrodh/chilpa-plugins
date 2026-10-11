@@ -35,7 +35,7 @@ The capability map is a negotiation result, not a manifest permission.
 
 A source generally starts with `search` and `track.resolve`. Catalog
 pages use `page.get` and `page.action`; the detailed document shape is in
-`docs/native-pages.md` in the `sdk` branch. I retain opaque references
+`docs/native-pages.md` in this repository. I retain opaque references
 unchanged until the plugin interprets them. I add optional contracts only
 when needed:
 

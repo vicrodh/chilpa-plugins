@@ -1,8 +1,10 @@
 # chilpa-plugins
 
-I keep two different things in this repository. `main` is the installable
-plugin list. `sdk` contains the versioned WASM protocol, the Rust SDK, a
-host-test fixture, developer documentation, and the source pages for the wiki.
+I keep the versioned WASM protocol, Rust SDK, host-test fixture, developer
+documentation, and wiki source pages in this repository. The plugin sources
+live in their own repositories: [Radio](https://github.com/vicrodh/chilpa-pg-radio),
+[Podcasts](https://github.com/vicrodh/chilpa-pg-podcasts), and
+[Playlist Import](https://github.com/vicrodh/chilpa-pg-playlist-import).
 
 ## Choose a runtime
 
@@ -42,7 +44,7 @@ describe process plugins; they do not add WASM exports.
 I pin the host and each WASM plugin to a reviewed SDK commit or immutable tag.
 I change the pin only after checking compatibility and building a module
 against the host. `protocol-4` is the current shared pin. Changes after
-that tag on `sdk` add the directory cache and documentation.
+that tag add the directory cache and documentation.
 
 I run `cargo test --workspace` for the SDK's native tests and
 `cargo test --manifest-path examples/hello-source/Cargo.toml` for the
@@ -68,6 +70,16 @@ ready. It does not grant permission to install or publish a plugin.
 
 I install it by copying the whole `skills/create-chilpa-plugin` directory
 into my Codex skills directory; its `references/` files travel with it.
+
+With the skill installed, this prompt is enough to start a plugin:
+
+> Use $create-chilpa-plugin to create a Chilpa plugin for Bandcamp. Research the service API and Chilpa host support, choose the
+> runtime, implement only verified capabilities, and test the package in an
+> isolated profile.
+
+Replace the service and desired behavior with your own request. The skill
+checks permissions, credentials, SDK pins, and the host contract before
+calling a package ready.
 
 I maintain the project wiki from the Markdown files in `wiki/`. I run
 `python3 tools/sync-wiki <clean-wiki-checkout>` to copy reviewed pages;

@@ -1,8 +1,8 @@
 # Chilpa plugin development
 
 I use this wiki as the entry point for writing a Chilpa plugin. The pages are
-versioned in the `sdk` branch of `chilpa-plugins`; the repository wiki is a
-published copy. I check the host code before treating a documented extension
+versioned in this repository under `wiki/`. I check the published pages
+against their source before release. I check the host code before treating a documented extension
 as supported by a particular Chilpa build.
 
 I reviewed the runtime and manifest guidance against Chilpa host

@@ -2,7 +2,7 @@
 
 I use WASM when a plugin can hand catalog data and stream locations to Chilpa
 through the host's limited ABI. Chilpa performs audio decoding and output.
-The minimal `examples/hello-source` crate in the `sdk` branch is a
+The minimal `examples/hello-source` crate in this repository is a
 catalog-only source: it intentionally declares `delivers_audio: false`.
 The `fixture` crate shows browsing, pagination, search, and resolution with
 recorded responses.
@@ -17,14 +17,14 @@ that ID.
 
 The example's SDK dependency is a workspace-relative path for local use.
 In a separate repository I replace it with a reviewed immutable SDK pin,
-using the published `chilpa-plugins` URL:
+using the public `chilpa-plugins` URL:
 
 ```toml
-chilpa-plugin-sdk = { git = "<published chilpa-plugins URL>", rev = "<reviewed commit>" }
+chilpa-plugin-sdk = { git = "https://github.com/vicrodh/chilpa-plugins", rev = "<reviewed commit>" }
 ```
 
 I can use an immutable tag instead of `rev`. I do not track the moving
-`sdk` branch in a released plugin. The host's `chilpa-plugin-api`
+`main` branch in a released plugin. The host's `chilpa-plugin-api`
 dependency and the plugin must use compatible revisions.
 
 ## Export operations
@@ -69,7 +69,7 @@ tools/build-plugin examples/hello-source <out-dir>
 tools/install-dev <out-dir>/app.example.hello <test-XDG_DATA_HOME>
 ```
 
-I run these from the `sdk` repository for the unmodified example. In a
+I run these from the SDK repository for the unmodified example. In a
 separate plugin repository I use that repository's own `tools/build-plugin`
 or call the SDK repository's script with the plugin crate path. The build
 script uses the release profile and writes `plugin.wasm` and a copied

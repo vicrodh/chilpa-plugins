@@ -8,8 +8,8 @@ I treat three identifiers separately:
 | Process `initialize.protocol: 1` | The native JSON-RPC contract negotiated at startup. |
 | SDK Git tag `protocol-4` | A specific source revision of the WASM API and SDK. |
 
-The host and existing WASM plugins currently pin `protocol-4`. Work on
-`sdk` after that tag adds the directory cache and these documents; I do
+The host and existing WASM plugins currently pin `protocol-4`. Changes
+after that tag adds the directory cache and these documents; I do
 not assume a moving branch is compatible with a released host. I compare
 the host's `chilpa-plugin-api` pin with the plugin's SDK pin before
 shipping. I do not change a public message shape under the same API

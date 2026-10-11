@@ -11,6 +11,19 @@ available code and request do not answer it. Follow that repository's agent
 instructions. Keep public code and documentation in English and avoid
 provider names in shared host code when the project rules require it.
 
+## Start from a short request
+
+A request such as "make a Chilpa plugin for <service>" is enough to begin.
+Find the service's current official API and terms, inspect the target host's
+implemented contracts, and write a small feature plan. Choose the smallest
+useful source: discovery and browsing first; add playable audio only when a
+supported stream can actually be resolved. Prefer public endpoints and
+account-free paths when they satisfy the request. If auth is required, map
+credential ownership and storage before coding. When a necessary service
+capability or target host contract is unknown, research it and state the
+remaining uncertainty; ask only for a product choice that cannot be inferred.
+Do not claim that merely having a catalog API grants streaming rights.
+
 ## Choose the interface
 
 - Read [references/wasm.md](references/wasm.md) for a plugin that can use
