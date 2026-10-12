@@ -28,7 +28,7 @@ before advertising its capability.
 If I want my artists to appear in an opted-in artist scene, I implement
 `search` artist cards with resolvable `artist:<id>` references and `page.get`
 for those references. I read `docs/native-pages.md` and set
-`scene_search_limit` to a measured per-page budget; the host uses five when I
+`scene_search_limit` to a measured total budget across scene pages; the host uses five when I
 omit it. I use zero when candidate lookups would exceed my account quota.
 
 The broker grants only declared `plugins_read`, `library_read`, or

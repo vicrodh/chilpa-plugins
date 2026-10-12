@@ -44,20 +44,32 @@ Discover documents can include `tab`, `genres` (`id`, `name`) and `genre_filter`
 
 Chilpa asks the listener whether an artist scene should include matches from
 installed plugins. When the listener agrees, the host considers sources that
-advertise both `search: true` and `pages: true`. It calls
-`search({"text":"<candidate artist name>","limit":10})` for scene candidates.
-I return artist cards with a working `artist:<id>` reference, an exact title,
-and an optional MusicBrainz `mbid`. The host accepts one exact-name match or
-a row whose MBID matches the candidate. `page.get` must resolve every artist
-reference I return.
+advertise both `search: true` and `pages: true`. Each source receives its own
+scene result, count, errors, and genre filter. The host discovers up to 100
+MusicBrainz candidates per page, ordered by place and genre affinity, then
+calls `search({"text":"<candidate artist name>","limit":5})` for each
+candidate within that source's budget.
+
+I return artist cards with an exact title and a working `artist:<id>` reference.
+A unique exact name is accepted provisionally. If several artists have the
+same normalized name, the host asks `page.get` for each artist and compares
+up to two distinct ISRCs from that artist's own top tracks with MusicBrainz
+recording credits. An ambiguous artist without matching credits is omitted.
+For this check, the artist page needs a `shelves` entry with `id: "tracks"`
+or `id: "top-songs"`, `kind: "track"`, and items that carry `artist_ref` and
+`isrc`. The `artist_ref` must equal the page's artist reference. Every scene
+artist reference must also open a usable page in the host.
 
 I can advertise `scene_search_limit` in `initialize` to set the maximum
-candidate lookups for my plugin during one scene page. The host clamps it to
-`0..100`; an absent value means five, and zero skips my catalog. I choose a
-budget that fits my provider's rate limits and test a full scene page with the
-account and package I intend to ship. The host never searches my catalog when
-the listener chooses a scene without plugins. This capability is a process
-plugin negotiation field, not a manifest permission or a WASM SDK export.
+candidate search calls for my plugin across one scene, including pages loaded
+later. The host clamps it to `0..1000` and processes at most 100 candidates
+per page. An absent value means five; zero skips my catalog. I choose a total
+budget that fits my provider's rate limits and test a complete scene with the
+account and package I intend to ship. Authentication and rate limit failures
+are shown for my source instead of shortening another source's scene. The host
+never searches my catalog when the listener chooses a scene without plugins.
+This capability is a process plugin negotiation field, not a manifest
+permission or a WASM SDK export.
 
 A document can set `personal: true` when its content depends on listening history. After the plugin acknowledges a measured playback start, I invalidate only its personal pages. Ordinary catalog pages remain cached.
 
