@@ -10,8 +10,11 @@ input while another call waits.
 The first host request is `initialize`; I answer with `protocol: 1` and
 only capabilities whose methods work. This is separate from manifest
 `api_version: 1` and from manifest permission requests. The current host
-passes `/data`, `/cache`, locale, host identity, and
-`playback_events: 1` in its greeting.
+passes `data_dir`, `cache_dir`, locale, host identity, and
+`playback_events: 1` in its greeting. Linux supplies `/data` and `/cache`;
+I do not hardcode those paths for other systems. If I need storage before
+`initialize`, I read `CHILPA_PLUGIN_DATA_DIR` and
+`CHILPA_PLUGIN_CACHE_DIR` when present and fall back to the Linux paths.
 
 For a source I verify `search` and `track.resolve` against the host
 before adding optional contracts. In the `chilpa-plugins-sdk` checkout,

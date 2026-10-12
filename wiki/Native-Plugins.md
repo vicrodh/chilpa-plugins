@@ -58,8 +58,11 @@ I declare `own_account` only when the plugin really authenticates and
 stores its own credential. Chilpa cannot verify that declaration or erase
 that credential. If Chilpa owns the auth flow, I use the manifest's `auth`
 field instead. I never put tokens, stream URLs, or resolution tickets in
-logs. I write persistent plugin data under the sandbox's `/data` and
-temporary data under `/cache`. Selected export folders require
+logs. I use the `data_dir` and `cache_dir` paths in `initialize`. On Linux
+they are `/data` and `/cache`; other hosts can supply different paths. A
+process that needs storage before `initialize` reads
+`CHILPA_PLUGIN_DATA_DIR` and `CHILPA_PLUGIN_CACHE_DIR` when set, with the
+Linux paths as fallbacks. Selected export folders require
 `folder_write`; a plugin cannot infer access from a path in a request.
 
 I test a process plugin with concurrent requests, a closed pipe, timeouts,
