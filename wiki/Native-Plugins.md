@@ -39,6 +39,13 @@ pages use `page.get` and `page.action`; the detailed document shape is in
 unchanged until the plugin interprets them. I add optional contracts only
 when needed:
 
+For opted-in artist scenes, I return artist cards with working references
+from `search` and resolve them through `page.get`. I set
+`scene_search_limit` in the `initialize` capabilities to cap my candidate
+searches per scene page (`0..100`; default five). I choose the limit from the
+provider's quota and verify it in a packaged host smoke. The detailed match
+rules are in `docs/native-pages.md`.
+
 | Contract file | Use |
 | --- | --- |
 | `docs/native-pages.md` | Pages, library cards, quality, and playlist actions |

@@ -40,6 +40,25 @@ the decoded stream's measured format takes precedence during playback.
 
 Discover documents can include `tab`, `genres` (`id`, `name`) and `genre_filter`. The native Discover convention uses `discover:<tab>:<comma-separated-genre-ids>`. Preferences are isolated by plugin and tab. Ordinary pages need not implement that convention.
 
+## Artist scene searches
+
+Chilpa asks the listener whether an artist scene should include matches from
+installed plugins. When the listener agrees, the host considers sources that
+advertise both `search: true` and `pages: true`. It calls
+`search({"text":"<candidate artist name>","limit":10})` for scene candidates.
+I return artist cards with a working `artist:<id>` reference, an exact title,
+and an optional MusicBrainz `mbid`. The host accepts one exact-name match or
+a row whose MBID matches the candidate. `page.get` must resolve every artist
+reference I return.
+
+I can advertise `scene_search_limit` in `initialize` to set the maximum
+candidate lookups for my plugin during one scene page. The host clamps it to
+`0..100`; an absent value means five, and zero skips my catalog. I choose a
+budget that fits my provider's rate limits and test a full scene page with the
+account and package I intend to ship. The host never searches my catalog when
+the listener chooses a scene without plugins. This capability is a process
+plugin negotiation field, not a manifest permission or a WASM SDK export.
+
 A document can set `personal: true` when its content depends on listening history. After the plugin acknowledges a measured playback start, I invalidate only its personal pages. Ordinary catalog pages remain cached.
 
 Album metadata can include `credits`, `booklets` (`name`, `url`), `copyright`, `upc`, `description` and related `shelves`. I keep navigation references on the album and its tracks so artist and album context links stay within the source. Booklet URLs are opened only when the listener clicks them.
