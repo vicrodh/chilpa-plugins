@@ -176,6 +176,14 @@ I do not automatically retry writes: a timed-out request may have reached the
 service. Copying a large list can create the destination before a later
 track batch fails; the error identifies that partial list for inspection.
 
+## Explicit library refresh
+
+An explicit listener refresh can send `library.list` with `refresh: true` on
+its first page (`offset: 0`). I invalidate my in-memory listing cache for that
+request, fetch the current collection and reuse that snapshot for the later
+pages. Ordinary redraws keep their cache. I validate the optional flag as a
+boolean and retain failures instead of returning an invented empty library.
+
 ## Shared playlists and folders
 
 I advertise `playlist_edit: true` and `library: ["playlists"]` to expose source-owned
@@ -208,7 +216,14 @@ from local folders, including empty folders. Its create and move dialogs label
 local and native destinations explicitly. Local placement remains a sidebar
 preference and does not change remote membership.
 
-The plugin handles `page.action` with `folder.create` (`title`, `parent`),
+Reading account folders does not imply permission to change them. I advertise
+`folder_edit: false` for read-only folders or `folder_edit: true` only after
+implementing their writes. For older plugins without this flag, the host uses
+`playlist_edit`. Read-only folders remain visible in the sidebar; create, edit
+and move dialogs offer only local destinations for those sources.
+
+When folder editing is supported, the plugin handles `page.action` with
+`folder.create` (`title`, `parent`),
 `folder.rename` (`ref`, `title`), and `playlist.folder` (`ref`, `folder`). Each
 write waits for acknowledgement and propagates failures to the open dialog.
 A successful move clears any local placement and reloads the source collection.

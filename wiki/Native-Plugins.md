@@ -26,7 +26,7 @@ locale. I answer with `protocol: 1` and the capabilities I actually serve:
 
 The host rejects another protocol number. The manifest's `api_version: 1`
 is a separate package check. I advertise `search`, `pages`,
-`track_quality`, `track_lyrics`, `playback_events`, `playlist_edit`,
+`track_quality`, `track_lyrics`, `playback_events`, `playlist_edit`, `folder_edit`,
 `playlist_import`, `downloads`, or other capability fields only after
 implementing their methods and testing them against the current host.
 The capability map is a negotiation result, not a manifest permission.
