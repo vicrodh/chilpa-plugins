@@ -36,6 +36,13 @@ Do not claim that merely having a catalog API grants streaming rights.
   a separate process, or self-managed account credentials are necessary.
   The host currently starts process plugins only on Linux.
 
+For an audio analyzer, read the SDK's `docs/native-analysis.md` and check
+the target host's analyzer dispatch. The current host selects the Mood
+plugin by ID; `kind: analyzer` alone does not register a new analysis
+pipeline. Keep model downloads, hash verification, and model licenses in
+the plugin. Do not package model weights or give the plugin a path to the
+user's music when the host sends bounded PCM.
+
 If a `chilpa-plugins-sdk` checkout is available, also read its current
 `wiki/` page for the selected runtime and its `docs/` contract for any
 optional process feature. Check the target Chilpa host code or pinned

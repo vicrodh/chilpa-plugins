@@ -52,6 +52,7 @@ rules are in `docs/native-pages.md`.
 | `docs/playback-events.md` | Resolution tickets and measured playback reports |
 | `docs/plugin-cooperation.md` | Host broker for reading catalogs and selected playlist writes |
 | `docs/track-lyrics.md` | Lyrics for this source's own tracks |
+| `docs/native-analysis.md` | The current Mood analyzer contract and model ownership |
 
 For broker work, I send a `host.request` notification and correlate its
 `id` with a later `host.reply`. I do not call another plugin directly or

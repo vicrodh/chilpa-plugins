@@ -23,8 +23,9 @@ audio permission:
 The required fields are `id`, `name`, `version`, `api_version`, and
 `kind`. The ID is at most 128 characters, lowercase ASCII letters, digits,
 dots and dashes, includes a dot, and has no leading, trailing, or doubled
-dot. `kind` is `source`, `metadata`, or `scrobbler`. `runtime` defaults
-to `wasm`; a native package explicitly sets `process`. I use
+dot. `kind` is `source`, `metadata`, `scrobbler`, or `analyzer`. I describe
+the current `analyzer` integration in `docs/native-analysis.md`.
+`runtime` defaults to `wasm`; a native package explicitly sets `process`. I use
 `description` to explain the source and its account needs before approval.
 `delivers_audio` defaults to true, so I set it to false if I cannot
 resolve playable audio.
