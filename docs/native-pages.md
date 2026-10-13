@@ -53,11 +53,21 @@ Discover documents can include `tab`, `genres` (`id`, `name`) and `genre_filter`
 
 Chilpa asks the listener whether an artist scene should include matches from
 installed plugins. When the listener agrees, the host considers sources that
-advertise both `search: true` and `pages: true`. Each source receives its own
-scene result, count, errors, and genre filter. The host discovers up to 100
-MusicBrainz candidates per page, ordered by place and genre affinity, then
-calls `search({"text":"<candidate artist name>","limit":5})` for each
-candidate within that source's budget.
+advertise both `search: true` and `pages: true`. I return my source's matches
+and navigation references; the host merges matches by MusicBrainz artist
+identity into one scene, including matching artists in the local library.
+Each card offers a destination button for every source where the artist was
+found. Namesakes remain separate identities, and genre filters use the
+combined results.
+
+The host orders MusicBrainz candidates by place and genre affinity and checks
+blocks of 100 candidates. It calls
+`search({"text":"<candidate artist name>","limit":5})` for each candidate
+within my source's budget. Initial discovery continues through later blocks
+until it has at least 20 distinct matches or exhausts the candidate pool.
+Results appear progressively while other sources continue. The candidate
+pool is kept for the current scene, so loading more does not repeat its
+MusicBrainz discovery requests.
 
 I return artist cards with an exact title and a working `artist:<id>` reference.
 A unique exact name is accepted provisionally. If several artists have the
@@ -71,8 +81,8 @@ artist reference must also open a usable page in the host.
 
 I can advertise `scene_search_limit` in `initialize` to set the maximum
 candidate search calls for my plugin across one scene, including pages loaded
-later. The host clamps it to `0..1000` and processes at most 100 candidates
-per page. An absent value means five; zero skips my catalog. I choose a total
+later. The host clamps it to `0..1000`; each block checks at most 100
+candidates per source. An absent value means five; zero skips my catalog. I choose a total
 budget that fits my provider's rate limits and test a complete scene with the
 account and package I intend to ship. Authentication and rate limit failures
 are shown for my source instead of shortening another source's scene. The host
