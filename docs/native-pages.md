@@ -28,6 +28,15 @@ defaults. I supply titles in the requested locale.
 
 A listing returns `items` and an optional `next` reference instead of `shelves`. The host preserves each page in navigation history. I use stable section IDs so the listener's visibility, order and size preferences survive content changes.
 
+I use `kind: "mixed"` for one module containing different card kinds, keeping
+their order in `items`. Artist cards retain their portrait presentation and
+artist navigation. Tracks alongside those cards go in `extra_tracks`. When I
+consolidate older modules, I supply their IDs in `previous_ids`; Chilpa carries
+over their order, size and visibility. An exact preference for the new ID wins;
+otherwise the module remains enabled if any previous part was enabled.
+A shelf's album `header` becomes an interactive album card with the same
+play, favorite, menu, selection and quick view actions as a library card.
+
 Each item uses the same shape as `library.list`: `kind` (`album`, `artist`, `label`, `playlist` or `track`), `ref`, `title`, `image`, `artist`, `artist_ref`, `album_ref`, `year`, `duration_ms`, `genre`, `label`, `label_ref`, `release_date` and `quality` are optional except the item's identity. Track references may include playback context; I interpret and validate them in the plugin, including favorite and resolve operations. The host passes the complete reference unchanged.
 
 I can add a `header` with item identity, image and description to an artist, label or spotlight page. A shelf can supply `extra_tracks` alongside its cards. Playlist shelves can supply `tags` (`id`, `slug`, `name`); each playlist carries its matching tags. The host filters these without replacing playlist identity.
