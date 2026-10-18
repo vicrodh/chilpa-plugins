@@ -1,7 +1,7 @@
 # chilpa-plugins-sdk
 
-I keep the versioned WASM protocol, Rust SDK, host-test fixture, developer
-documentation, and wiki source pages in this repository. The installable
+This repository contains the versioned WASM protocol, Rust SDK, host-test
+fixture, developer documentation and wiki source pages. The installable
 plugin catalog lives at [chilpa-plugins](https://github.com/vicrodh/chilpa-plugins).
 The plugin sources live in their own repositories: [Radio](https://github.com/vicrodh/chilpa-pg-radio),
 [Podcasts](https://github.com/vicrodh/chilpa-pg-podcasts), and
@@ -21,7 +21,7 @@ not implement the process protocol.
 
 ## Documentation
 
-I start new plugin authors at [the wiki](wiki/Home.md). Its pages live here
+Start at [the wiki](wiki/Home.md). Its pages live here
 so their changes can be reviewed with the SDK:
 
 - [WASM quickstart](wiki/WASM-Quickstart.md), with a runnable
@@ -53,14 +53,14 @@ secret held by Chilpa's proxy; Radio is the simpler credential-free reference.
   an optional directory cache, and a native fake host for tests.
 - `fixture` has fixed answers for host integration tests.
 
-I pin the host and each WASM plugin to a reviewed SDK commit or immutable tag.
-I change the pin only after checking compatibility and building a module
+Pin the host and each WASM plugin to a reviewed SDK commit or immutable tag.
+Change the pin only after checking compatibility and building a module
 against the host. `protocol-4` is the current shared pin. Changes after
 that tag add the directory cache and documentation.
 
-I run `cargo test --workspace` for the SDK's native tests and
+Run `cargo test --workspace` for the SDK's native tests and
 `cargo test --manifest-path examples/hello-source/Cargo.toml` for the
-example. For a WASM package I install the `wasm32-unknown-unknown`
+example. For a WASM package, install the `wasm32-unknown-unknown`
 target, then run:
 
 ```sh
@@ -74,14 +74,14 @@ The release profile strips the module; a debug build is much larger.
 
 ## Authoring skill
 
-I keep a reusable agent skill at
+The reusable agent skill is at
 [skills/create-chilpa-plugin/SKILL.md](skills/create-chilpa-plugin/SKILL.md).
 It reads the relevant wiki page, checks the host contract, and requires
 permission, compatibility, and integration checks before a plugin is called
 ready. It does not grant permission to install or publish a plugin.
 
-I install it by copying the whole `skills/create-chilpa-plugin` directory
-into my Codex skills directory; its `references/` files travel with it.
+Copy the whole `skills/create-chilpa-plugin` directory
+into the Codex skills directory; its `references/` files travel with it.
 
 With the skill installed, this prompt is enough to start a plugin:
 
@@ -93,7 +93,7 @@ Replace the service and desired behavior with your own request. The skill
 checks permissions, credentials, SDK pins, and the host contract before
 calling a package ready.
 
-I maintain the project wiki from the Markdown files in `wiki/`. I run
+Wiki sources are the Markdown files in `wiki/`. Run
 `python3 tools/sync-wiki <clean-wiki-checkout>` to copy reviewed pages;
-it turns `Page.md` links into wiki links to `./Page/`. I review the
+it turns `Page.md` links into wiki links to `./Page/`. Review the
 source diff here before updating the wiki repository.

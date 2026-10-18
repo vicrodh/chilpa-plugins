@@ -1,16 +1,16 @@
 # Native catalog pages
 
 This contract is for JSON-RPC process plugins. It does not add exports to the
-Rust WASM SDK. I check the target host's `pages` negotiation and `page.get`
+Rust WASM SDK. Check the target host's `pages` negotiation and `page.get`
 handling before advertising it. The wiki's `Native-Plugins.md` is the
 starting point for a new process plugin.
 
-I advertise `capabilities.pages: true` in `initialize` to supply native pages. The host renders the documents with its album grids, artist portraits, track lists and navigation. References stay opaque to the host.
+A plugin supplying native pages advertises `capabilities.pages: true` in `initialize`. The host renders the documents with its album grids, artist portraits, track lists and navigation. References stay opaque to the host.
 
-I can supply optional `capabilities.navigation` titles in `initialize`, for example
+The plugin can supply optional `capabilities.navigation` titles in `initialize`, for example
 `{"discover":"Music","library":"Collection","albums":"Albums"}`. The stable
 section IDs and routes do not change. Missing or empty titles keep the host's
-defaults. I supply titles in the requested locale.
+defaults. Supply titles in the requested locale.
 
 `page.get({"ref":"<reference>","refresh":false})` returns a document:
 
@@ -26,24 +26,24 @@ defaults. I supply titles in the requested locale.
 }
 ```
 
-A listing returns `items` and an optional `next` reference instead of `shelves`. The host preserves each page in navigation history. I use stable section IDs so the listener's visibility, order and size preferences survive content changes.
+A listing returns `items` and an optional `next` reference instead of `shelves`. The host preserves each page in navigation history. Use stable section IDs so the listener's visibility, order and size preferences survive content changes.
 
-I use `kind: "mixed"` for one module containing different card kinds, keeping
+Use `kind: "mixed"` for one module containing different card kinds, keeping
 their order in `items`. Artist cards retain their portrait presentation and
-artist navigation. Tracks alongside those cards go in `extra_tracks`. When I
-consolidate older modules, I supply their IDs in `previous_ids`; Chilpa carries
+artist navigation. Tracks alongside those cards go in `extra_tracks`. When
+consolidating older modules, supply their IDs in `previous_ids`; Chilpa carries
 over their order, size and visibility. An exact preference for the new ID wins;
 otherwise the module remains enabled if any previous part was enabled.
 A shelf's album `header` becomes an interactive album card with the same
 play, favorite, menu, selection and quick view actions as a library card.
 
-Each item uses the same shape as `library.list`: `kind` (`album`, `artist`, `label`, `playlist` or `track`), `ref`, `title`, `image`, `artist`, `artist_ref`, `album_ref`, `year`, `duration_ms`, `genre`, `label`, `label_ref`, `release_date` and `quality` are optional except the item's identity. Track references may include playback context; I interpret and validate them in the plugin, including favorite and resolve operations. The host passes the complete reference unchanged.
+Each item uses the same shape as `library.list`: `kind` (`album`, `artist`, `label`, `playlist` or `track`), `ref`, `title`, `image`, `artist`, `artist_ref`, `album_ref`, `year`, `duration_ms`, `genre`, `label`, `label_ref`, `release_date` and `quality` are optional except the item's identity. Track references may include playback context; the plugin interprets and validates them, including favorite and resolve operations. The host passes the complete reference unchanged.
 
-I can add a `header` with item identity, image and description to an artist, label or spotlight page. A shelf can supply `extra_tracks` alongside its cards. Playlist shelves can supply `tags` (`id`, `slug`, `name`); each playlist carries its matching tags. The host filters these without replacing playlist identity.
+A page can include a `header` with item identity, image and description to an artist, label or spotlight page. A shelf can supply `extra_tracks` alongside its cards. Playlist shelves can supply `tags` (`id`, `slug`, `name`); each playlist carries its matching tags. The host filters these without replacing playlist identity.
 
-For catalog quality I supply `quality: {"codec":"flac","tier":"hi_res"}`
+For catalog quality, supply `quality: {"codec":"flac","tier":"hi_res"}`
 when the provider advertises high-resolution lossless audio but omits the exact
-resolution. I only include `bits` and `rate` when the provider supplies those
+resolution. Include `bits` and `rate` only when the provider supplies those
 numbers. The host shows the advertised tier without inventing a sample rate;
 the decoded stream's measured format takes precedence during playback.
 
@@ -53,7 +53,7 @@ Discover documents can include `tab`, `genres` (`id`, `name`) and `genre_filter`
 
 Chilpa asks the listener whether an artist scene should include matches from
 installed plugins. When the listener agrees, the host considers sources that
-advertise both `search: true` and `pages: true`. I return my source's matches
+advertise both `search: true` and `pages: true`. Each source returns its matches
 and navigation references; the host merges matches by MusicBrainz artist
 identity into one scene, including matching artists in the local library.
 Each card offers a destination button for every source where the artist was
@@ -63,13 +63,13 @@ combined results.
 The host orders MusicBrainz candidates by place and genre affinity and checks
 blocks of 100 candidates. It calls
 `search({"text":"<candidate artist name>","limit":5})` for each candidate
-within my source's budget. Initial discovery continues through later blocks
+within that source's budget. Initial discovery continues through later blocks
 until it has at least 20 distinct matches or exhausts the candidate pool.
 Results appear progressively while other sources continue. The candidate
 pool is kept for the current scene, so loading more does not repeat its
 MusicBrainz discovery requests.
 
-I return artist cards with an exact title and a working `artist:<id>` reference.
+Return artist cards with an exact title and a working `artist:<id>` reference.
 A unique exact name is accepted provisionally. If several artists have the
 same normalized name, the host asks `page.get` for each artist and compares
 up to two distinct ISRCs from that artist's own top tracks with MusicBrainz
@@ -79,20 +79,20 @@ or `id: "top-songs"`, `kind: "track"`, and items that carry `artist_ref` and
 `isrc`. The `artist_ref` must equal the page's artist reference. Every scene
 artist reference must also open a usable page in the host.
 
-I can advertise `scene_search_limit` in `initialize` to set the maximum
-candidate search calls for my plugin across one scene, including pages loaded
+A plugin can advertise `scene_search_limit` in `initialize` to set the maximum
+candidate search calls for the plugin across one scene, including pages loaded
 later. The host clamps it to `0..1000`; each block checks at most 100
-candidates per source. An absent value means five; zero skips my catalog. I choose a total
-budget that fits my provider's rate limits and test a complete scene with the
-account and package I intend to ship. Authentication and rate limit failures
-are shown for my source instead of shortening another source's scene. The host
-never searches my catalog when the listener chooses a scene without plugins.
+candidates per source. An absent value means five; zero skips that catalog. Choose a total
+budget that fits the provider's rate limits and test a complete scene with the
+account and package intended for release. Authentication and rate limit failures
+are shown for that source instead of shortening another source's scene. The host
+never searches the plugin's catalog when the listener chooses a scene without plugins.
 This capability is a process plugin negotiation field, not a manifest
 permission or a WASM SDK export.
 
-A document can set `personal: true` when its content depends on listening history. After the plugin acknowledges a measured playback start, I invalidate only its personal pages. Ordinary catalog pages remain cached.
+A document can set `personal: true` when its content depends on listening history. After the plugin acknowledges a measured playback start, the host invalidates only that plugin's personal pages. Ordinary catalog pages remain cached.
 
-Album metadata can include `credits`, `booklets` (`name`, `url`), `copyright`, `upc`, `description` and related `shelves`. I keep navigation references on the album and its tracks so artist and album context links stay within the source. Booklet URLs are opened only when the listener clicks them.
+Album metadata can include `credits`, `booklets` (`name`, `url`), `copyright`, `upc`, `description` and related `shelves`. Keep navigation references on the album and its tracks so artist and album context links stay within the source. Booklet URLs are opened only when the listener clicks them.
 
 `page.action` performs explicit listener actions:
 
@@ -103,7 +103,7 @@ Album metadata can include `credits`, `booklets` (`name`, `url`), `copyright`, `
 
 A successful action invalidates the relevant source library and personal pages. Errors remain visible in the source status. A plugin owns its pins and account data; uninstall removes them with its private data directory.
 
-Playback history must come from the audible playback lifecycle, never from a catalog fetch or preloading. I use the [playback events contract](playback-events.md), keep each playback ID once, and associate history with the account that resolved the stream.
+Playback history must come from the audible playback lifecycle, never from a catalog fetch or preloading. Use the [playback events contract](playback-events.md), count each playback ID once, and associate history with the account that resolved the stream.
 
 ## Availability
 
@@ -141,10 +141,10 @@ is separate and must not be described as host normalization.
 
 ## Playlist editing
 
-I advertise `capabilities.playlist_edit: true` when a source implements the
+Advertise `capabilities.playlist_edit: true` when the source implements the
 playlist actions below through `page.action`. The host shows creation on its
 playlist library tab. Playlist cards carry `editable`, `copyable`, `public`
-and `description`; I only set `editable` for the current account's own lists.
+and `description`; set `editable` only for the current account's own lists.
 The plugin checks ownership again before every write.
 
 Actions share an opaque playlist `ref`:
@@ -162,7 +162,7 @@ Actions share an opaque playlist `ref`:
 
 A membership identifies one occurrence, not a song. Duplicate songs retain
 separate track refs and membership strings. A missing membership disables
-per-entry editing without hiding the row. I preserve the playlist listening
+per-entry editing without hiding the row. Preserve the playlist listening
 context when resolving a ref that also carries membership identity.
 
 Successful writes return `changed_refs`, an array of affected playlist refs.
@@ -172,25 +172,25 @@ pending/completed/error state per source and echoes a UI `request_id`;
 controls wait for completion, and an error leaves the editor open. Removing
 a plugin clears this transient action state and late replies are discarded.
 
-I do not automatically retry writes: a timed-out request may have reached the
+Do not automatically retry writes: a timed-out request may have reached the
 service. Copying a large list can create the destination before a later
 track batch fails; the error identifies that partial list for inspection.
 
 ## Explicit library refresh
 
 An explicit listener refresh can send `library.list` with `refresh: true` on
-its first page (`offset: 0`). I invalidate my in-memory listing cache for that
-request, fetch the current collection and reuse that snapshot for the later
-pages. Ordinary redraws keep their cache. I validate the optional flag as a
+its first page (`offset: 0`). Invalidate the in-memory listing cache for that
+request, fetch the current collection and reuse that snapshot for later
+pages. Ordinary redraws keep their cache. Validate the optional flag as a
 boolean and retain failures instead of returning an invented empty library.
 
 ## Shared playlists and folders
 
-I advertise `playlist_edit: true` and `library: ["playlists"]` to expose source-owned
+Advertise `playlist_edit: true` and `library: ["playlists"]` to expose source-owned
 playlists in the shared picker. Each playlist carries `editable` for the current
 account. Source-owned playlists accept only references belonging to that source;
-local playlists can retain tracks from several sources. I keep the source identity
-and metadata when a source is disabled, and unavailable tracks stay in place.
+local playlists can retain tracks from several sources. The host keeps source
+identity and metadata when a source is disabled; unavailable tracks stay in place.
 
 `playlist.create` returns `item.ref` or `ref` naming the created playlist. The host
 can then call `playlist.add` in batches, waiting for each acknowledgement. A partial
@@ -216,7 +216,7 @@ from local folders, including empty folders. Its create and move dialogs label
 local and native destinations explicitly. Local placement remains a sidebar
 preference and does not change remote membership.
 
-Reading account folders does not imply permission to change them. I advertise
+Reading account folders does not imply permission to change them. Advertise
 `folder_edit: false` for read-only folders or `folder_edit: true` only after
 implementing their writes. For older plugins without this flag, the host uses
 `playlist_edit`. Read-only folders remain visible in the sidebar; create, edit

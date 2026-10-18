@@ -1,9 +1,8 @@
 # Native analysis contract
 
-I use `"kind": "analyzer"` and `"runtime": "process"` for an audio
-analyzer. The current host implementation selects `app.chilpa.mood` by ID
+An audio analyzer declares `"kind": "analyzer"` and `"runtime": "process"`. The current host implementation selects `app.chilpa.mood` by ID
 and understands six mood scores plus a 1,280-value similarity vector. The
-kind alone does not make an arbitrary analyzer run during Analyze. I check
+kind alone does not make an arbitrary analyzer run during Analyze. Check
 the target host before building another analyzer.
 
 The plugin responds to `initialize` with `protocol: 1` and
@@ -37,5 +36,5 @@ with the analyzer ID and model version, then updates its generated Mood
 playlists after Analyze. Disabling the plugin leaves existing playlist
 contents in place until the next enabled analysis.
 
-I use the Mood plugin's local source and test package as the implementation
+The Mood plugin's local source and test package provide an implementation
 example until its repository is published.

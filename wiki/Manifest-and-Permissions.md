@@ -1,6 +1,6 @@
 # Manifest and permissions
 
-I put `manifest.json` next to the plugin binary. The host validates the
+Place `manifest.json` next to the plugin binary. The host validates the
 whole manifest before loading it; unknown capability types fail instead of
 being ignored. This small WASM catalog example has no network, storage, or
 audio permission:
@@ -23,14 +23,14 @@ audio permission:
 The required fields are `id`, `name`, `version`, `api_version`, and
 `kind`. The ID is at most 128 characters, lowercase ASCII letters, digits,
 dots and dashes, includes a dot, and has no leading, trailing, or doubled
-dot. `kind` is `source`, `metadata`, `scrobbler`, or `analyzer`. I describe
-the current `analyzer` integration in `docs/native-analysis.md`.
-`runtime` defaults to `wasm`; a native package explicitly sets `process`. I use
+dot. `kind` is `source`, `metadata`, `scrobbler`, or `analyzer`. The
+current `analyzer` integration is in `docs/native-analysis.md`.
+`runtime` defaults to `wasm`; a native package explicitly sets `process`. Use
 `description` to explain the source and its account needs before approval.
-`delivers_audio` defaults to true, so I set it to false if I cannot
+`delivers_audio` defaults to true; set it to false if the plugin cannot
 resolve playable audio.
 
-| Permission in `capabilities` | I request it when |
+| Permission in `capabilities` | Request it when |
 | --- | --- |
 | `network` with `domains` | A WASM host request or package artwork needs those exact hosts. |
 | `storage` | A WASM plugin uses `store_get`, `store_set`, or `cache::get`. |
@@ -42,9 +42,9 @@ resolve playable audio.
 The host also recognizes `guest_credentials` for its compatibility bridge;
 it is not a general WASM or process plugin permission. Domain permissions
 are host names, not URLs or wildcards. The bridge has its own explicit
-exception for `*`; I do not apply that exception to a new plugin.
+exception for `*`; do not apply that exception to a new plugin.
 
-I request only what the implementation uses. The installation approval
+Request only what the implementation uses. The installation approval
 records the runtime, kind, auth configuration, and permissions. A later
 change to those requests needs fresh approval. A version bump alone does not
 grant new access. `own_account` is different from enforced permissions:
@@ -52,6 +52,6 @@ the plugin declares how it handles the credential, and Chilpa cannot inspect
 what a separate process does with it.
 
 The manifest `api_version` is currently 1. The process `initialize`
-`protocol` is also 1. Neither number is inferred from SDK Git tags. I
-read [Compatibility and testing](Compatibility-and-Testing.md) before
+`protocol` is also 1. Neither number is inferred from SDK Git tags.
+Read [Compatibility and testing](Compatibility-and-Testing.md) before
 changing a pin or a package.
