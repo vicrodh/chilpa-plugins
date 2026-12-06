@@ -11,25 +11,57 @@
         "min": 1,
         "max": 1
       },
-      "version": "0.5.8",
-      "description": "Early-stage experimental CD-shelf presentation and optional player deck for Chilpa 0.1.3. Ideas and feedback are welcome. Linux x86_64; trusted QML and native helper run inside Chilpa.",
-      "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.8/chilpa-nest-0.5.8-linux-x86_64.zip",
-      "sha256": "8e93472922fa6fa95c3afa07afd5901883715b16ee244c369fde434661cdfb5c",
+      "version": "0.5.9",
+      "description": "Early-stage experimental CD-shelf presentation and optional player deck for Chilpa 0.1.3. Ideas and feedback are welcome. Linux, macOS and Windows (Windows from Chilpa 0.1.4); trusted QML and native helper run inside Chilpa.",
+      "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-linux-x86_64.zip",
+      "sha256": "aca836d7a68f8e4f731988d846ec110a81f245ed967ce5b68403d772f02f5aa6",
       "validation": {
         "project": "Chilpa",
-        "status": "passed",
-        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/6490ba74580c3904363baa6aab305f49da135000/validation/nest-0.5.8-linux-x86_64.json",
+        "status": "partial",
+        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-linux-x86_64.json",
         "platforms": {
+          "linux-aarch64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-linux-aarch64.json"
+          },
           "linux-x86_64": {
             "status": "passed",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/6490ba74580c3904363baa6aab305f49da135000/validation/nest-0.5.8-linux-x86_64.json"
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-linux-x86_64.json"
+          },
+          "macos-aarch64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-macos-aarch64.json"
+          },
+          "macos-x86_64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-macos-x86_64.json"
+          },
+          "windows-x86_64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/nest-0.5.9-windows-x86_64.json"
           }
         }
       },
       "packages": {
+        "linux-aarch64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-linux-aarch64.zip",
+          "sha256": "7d544538ce499f16235e9f819ef63797d423a0433588993c447e88229a73383e"
+        },
         "linux-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.8/chilpa-nest-0.5.8-linux-x86_64.zip",
-          "sha256": "8e93472922fa6fa95c3afa07afd5901883715b16ee244c369fde434661cdfb5c"
+          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-linux-x86_64.zip",
+          "sha256": "aca836d7a68f8e4f731988d846ec110a81f245ed967ce5b68403d772f02f5aa6"
+        },
+        "macos-aarch64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-macos-aarch64.zip",
+          "sha256": "71829086dea04a91ce024c43f5244446be0d72b88d79ea8daabba4efee03020f"
+        },
+        "macos-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-macos-x86_64.zip",
+          "sha256": "9c5602bfc0bde1370bd816f939a473ad5e8a5d0b5b1922549b9404aad4de7238"
+        },
+        "windows-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-windows-x86_64.zip",
+          "sha256": "5f54b72c3584a0a01ec5e9b13a7b367486ffeeea300191eae94c63f1bcbe2d00"
         }
       }
     },
@@ -71,35 +103,63 @@
     {
       "id": "app.chilpa.playlist-import",
       "name": "Playlist Importer",
-      "version": "0.1.1",
-      "description": "Import public playlists and playlist files, then match their tracks against your local library and connected sources. Create local, mixed or source-owned playlists and review unmatched tracks. Source accounts remain in their own plugins. (Linux x86_64 and macOS Apple Silicon)",
+      "version": "0.1.3",
+      "description": "Import public playlists and playlist files, then match their tracks against your local library and connected sources. Create local, mixed or source-owned playlists and review unmatched tracks. Source accounts remain in their own plugins. Requires Chilpa 0.1.4. (Linux, macOS and Windows)",
       "author": "vicrodh",
       "category": "playlists",
       "repository": "https://github.com/vicrodh/chilpa-pg-playlist-import",
-      "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.1/chilpa-pg-playlist-import-0.1.1-linux-x86_64.zip",
-      "sha256": "7ca8ff1a959e72acb083094b46d8b4cf761016b7c8df2adc7c54e451b3d9dd88",
+      "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-linux-x86_64.zip",
+      "sha256": "eee5812605e8814b51af471ab229ef0be35754df888b62a8518d6c07f20e6733",
       "api": {
         "min": 1,
         "max": 1
       },
       "packages": {
+        "linux-aarch64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-linux-aarch64.zip",
+          "sha256": "9a89e512162ac5028751279f09da806b8d1d53aff57bc351d24ad0e9ccf03aff"
+        },
         "linux-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.1/chilpa-pg-playlist-import-0.1.1-linux-x86_64.zip",
-          "sha256": "7ca8ff1a959e72acb083094b46d8b4cf761016b7c8df2adc7c54e451b3d9dd88"
+          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-linux-x86_64.zip",
+          "sha256": "eee5812605e8814b51af471ab229ef0be35754df888b62a8518d6c07f20e6733"
         },
         "macos-aarch64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.1/chilpa-pg-playlist-import-0.1.1-macos-aarch64.zip",
-          "sha256": "0f59abdba4e08adf4f4ace9734201046870318e5a71ac8224d046cee824c1841"
+          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-macos-aarch64.zip",
+          "sha256": "2cbe3a993a9fe61a7f87f7827beecba7f50fabdee9d10c153b42c121cdad4dd1"
+        },
+        "macos-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-macos-x86_64.zip",
+          "sha256": "4b73bd8d54f19ff2a4a110f1c362792dbbdc38f3bbee7db6a11c15a70ec22ec1"
+        },
+        "windows-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-playlist-import/releases/download/v0.1.3/chilpa-pg-playlist-import-0.1.3-windows-x86_64.zip",
+          "sha256": "5335284a0871f31b96945374c8ea91d8253f41fc11265a16bb320b779b6b8cd3"
         }
       },
       "validation": {
         "project": "Chilpa",
-        "status": "passed",
-        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/033349e97a6bbd5050b0ac03e50b518dc70389fa/validation/playlist-import-0.1.1-macos-aarch64.json",
+        "status": "partial",
+        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-linux-x86_64.json",
         "platforms": {
+          "linux-aarch64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-linux-aarch64.json"
+          },
+          "linux-x86_64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-linux-x86_64.json"
+          },
           "macos-aarch64": {
             "status": "passed",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/033349e97a6bbd5050b0ac03e50b518dc70389fa/validation/playlist-import-0.1.1-macos-aarch64.json"
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-macos-aarch64.json"
+          },
+          "macos-x86_64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-macos-x86_64.json"
+          },
+          "windows-x86_64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/f612c8d937f3aa994c48b254cde7c4ca6ca2be39/validation/playlist-import-0.1.3-windows-x86_64.json"
           }
         }
       }
@@ -133,21 +193,64 @@
     {
       "id": "app.chilpa.mood",
       "name": "Mood",
-      "version": "0.1.2",
-      "description": "Experimental local mood and similarity analysis with offline models. No audio or analysis results are uploaded. Models download only when enabled; noncommercial model license. Linux x86_64 only.",
+      "version": "0.1.3",
+      "description": "Experimental local mood and similarity analysis with offline models. No audio or analysis results are uploaded. Models download only when enabled; noncommercial model license. Linux, macOS and Windows.",
       "author": "vicrodh",
       "category": "Analysis",
       "repository": "https://github.com/vicrodh/chilpa-pg-mood",
-      "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.2/chilpa-pg-mood-0.1.2-linux-x86_64.zip",
-      "sha256": "a4dd97eb66a1718206b458d89299ccc359d880da1c2b1f6ea37e8d57febb759d",
+      "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-x86_64.zip",
+      "sha256": "00ea7492ac8e11bd5a4acf4c57c1032b0b002adcda14f2851e6aa05f4f9de0e5",
       "api": {
         "min": 1,
         "max": 1
       },
       "packages": {
+        "linux-aarch64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-aarch64.zip",
+          "sha256": "3418e3ebb7b9e0b4fe6087e234d38b110e9dfc3f13c6fffc2e4c4d38c81025d5"
+        },
         "linux-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.2/chilpa-pg-mood-0.1.2-linux-x86_64.zip",
-          "sha256": "a4dd97eb66a1718206b458d89299ccc359d880da1c2b1f6ea37e8d57febb759d"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-x86_64.zip",
+          "sha256": "00ea7492ac8e11bd5a4acf4c57c1032b0b002adcda14f2851e6aa05f4f9de0e5"
+        },
+        "macos-aarch64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-macos-aarch64.zip",
+          "sha256": "dd152f47b46299368ee5ce7193c4f28866a7f63080bfdac1d55da2e8170d8003"
+        },
+        "macos-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-macos-x86_64.zip",
+          "sha256": "d986a39f8f740e0dc91fa8965d85701bbcc1198946de0aa77c0700869f7a35d2"
+        },
+        "windows-x86_64": {
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-windows-x86_64.zip",
+          "sha256": "9a7bf749bf3d535ad307873d051301a5aaab655a2ef836ab3b447b53f7571fa4"
+        }
+      },
+      "validation": {
+        "project": "Chilpa",
+        "status": "partial",
+        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-x86_64.json",
+        "platforms": {
+          "linux-aarch64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-aarch64.json"
+          },
+          "linux-x86_64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-x86_64.json"
+          },
+          "macos-aarch64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-macos-aarch64.json"
+          },
+          "macos-x86_64": {
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-macos-x86_64.json"
+          },
+          "windows-x86_64": {
+            "status": "passed",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-windows-x86_64.json"
+          }
         }
       }
     }

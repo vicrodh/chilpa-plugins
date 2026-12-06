@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.nest",
+  "plugin_version": "0.5.9",
+  "author": "vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "partial",
+    "date": "2026-12-06",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile"
+    ],
+    "pending": [
+      "the maintainer's own smoke on this platform"
+    ],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-nest",
+    "commit": "f7640b33d8fc11028ce87196d1436535df1014ea",
+    "tag": "v0.5.9",
+    "tag_commit": "f38c031dc30072fbc2ccba500c49987b43661136"
+  },
+  "package": {
+    "name": "chilpa-nest-0.5.9-macos-x86_64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.9/chilpa-nest-0.5.9-macos-x86_64.zip",
+    "sha256": "9c5602bfc0bde1370bd816f939a473ad5e8a5d0b5b1922549b9404aad4de7238",
+    "compressed_bytes": 2865290,
+    "expanded_bytes": 7153402,
+    "platform": "macos-x86_64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "register_panel"
+    },
+    {
+      "type": "trusted_ui",
+      "entry": "qml/Nest.qml"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-nest/actions/runs/47613152045",
+    "build_commit": "f7640b33d8fc11028ce87196d1436535df1014ea"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "not tested",
+  "physical_audio": "not tested",
+  "maintainer_smoke": null,
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.nest",
+      "version": "0.5.9",
+      "platform": "macos-x86_64",
+      "status": "passed",
+      "package": {
+        "file": "chilpa-nest-0.5.9-macos-x86_64.zip",
+        "sha256": "9c5602bfc0bde1370bd816f939a473ad5e8a5d0b5b1922549b9404aad4de7238"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "macos-x86_64",
+        "binary_sha256": null,
+        "system": "Darwin 25.6.0 x86_64",
+        "display": "offscreen",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "log_failures": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}
