@@ -31,8 +31,9 @@ so their changes can be reviewed with the SDK:
 - [Compatibility and testing](wiki/Compatibility-and-Testing.md)
 
 The detailed native contracts are [catalog pages](docs/native-pages.md),
-[playback events](docs/playback-events.md), [plugin cooperation](docs/plugin-cooperation.md),
-and [lyrics of a source's own tracks](docs/track-lyrics.md). These documents
+[playback events](docs/playback-events.md), [resolve purpose](docs/resolve-purpose.md),
+[plugin cooperation](docs/plugin-cooperation.md), and
+[lyrics of a source's own tracks](docs/track-lyrics.md). These documents
 describe process plugins; they do not add WASM exports.
 
 ## Real WASM reference

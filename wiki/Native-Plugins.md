@@ -50,6 +50,7 @@ rules are in `docs/native-pages.md`.
 | --- | --- |
 | `docs/native-pages.md` | Pages, library cards, quality, and playlist actions |
 | `docs/playback-events.md` | Resolution tickets and measured playback reports |
+| `docs/resolve-purpose.md` | Telling a resolve for the listener from a read-ahead |
 | `docs/plugin-cooperation.md` | Host broker for reading catalogs and selected playlist writes |
 | `docs/track-lyrics.md` | Lyrics for this source's own tracks |
 | `docs/native-analysis.md` | The current Mood analyzer contract and model ownership |
