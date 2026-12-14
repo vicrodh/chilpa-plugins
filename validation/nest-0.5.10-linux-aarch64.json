@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.nest",
+  "plugin_version": "0.5.10",
+  "author": "vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "partial",
+    "date": "2026-12-13",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile"
+    ],
+    "pending": [
+      "the maintainer's own smoke on this platform"
+    ],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-nest",
+    "commit": "ef591af8af813ac53bf06f51e36984ea554d3422",
+    "tag": "v0.5.10",
+    "tag_commit": "e10b3c6a415304b3a7635412c45b74b39f1758c4"
+  },
+  "package": {
+    "name": "chilpa-nest-0.5.10-linux-aarch64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.10/chilpa-nest-0.5.10-linux-aarch64.zip",
+    "sha256": "5bf1a61f60da993a18d7bb8ff3618147e6480425a6c97a0a01c1ce9c230d107f",
+    "compressed_bytes": 18019785,
+    "expanded_bytes": 46913961,
+    "platform": "linux-aarch64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "register_panel"
+    },
+    {
+      "type": "trusted_ui",
+      "entry": "qml/Nest.qml"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-nest/actions/runs/47637285050",
+    "build_commit": "ef591af8af813ac53bf06f51e36984ea554d3422"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "not tested",
+  "physical_audio": "not tested",
+  "maintainer_smoke": null,
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.nest",
+      "version": "0.5.10",
+      "platform": "linux-aarch64",
+      "status": "passed",
+      "package": {
+        "file": "chilpa-nest-0.5.10-linux-aarch64.zip",
+        "sha256": "5bf1a61f60da993a18d7bb8ff3618147e6480425a6c97a0a01c1ce9c230d107f"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "linux-aarch64",
+        "binary_sha256": "06786c28a2e79f2d9b14121914f6541fd78daf04b66e798c513eb702889ab299",
+        "system": "Linux 7.0.0-1020-azure aarch64",
+        "display": "offscreen",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "Nest's presentation opens in the real Main window",
+        "the spine panel turns a system dialog path into the selected image",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "presentation_opened": true,
+        "spine_import_from_system_path": true,
+        "presentation": {
+          "opened": true,
+          "display_mode": true,
+          "view": true,
+          "backend": true
+        },
+        "spine": {
+          "panel": true,
+          "can_import": true,
+          "selected": "file:///tmp/chilpa-host-check-gc8gu8bp/home/spine scan.png",
+          "error": ""
+        },
+        "fixture_error": null,
+        "log_failures": [],
+        "nest_interface_failures": [],
+        "nest_interface_warnings": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}

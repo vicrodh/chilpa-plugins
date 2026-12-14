@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.nest",
+  "plugin_version": "0.5.10",
+  "author": "vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "passed",
+    "date": "2026-12-13",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile",
+      "the maintainer's own smoke on this platform"
+    ],
+    "pending": [],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-nest",
+    "commit": "ef591af8af813ac53bf06f51e36984ea554d3422",
+    "tag": "v0.5.10",
+    "tag_commit": "e10b3c6a415304b3a7635412c45b74b39f1758c4"
+  },
+  "package": {
+    "name": "chilpa-nest-0.5.10-windows-x86_64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.10/chilpa-nest-0.5.10-windows-x86_64.zip",
+    "sha256": "d1a953d110fd8112c7c3b2982451e227f2fdcce8583a9b7d4a6c6d7d728e6eff",
+    "compressed_bytes": 3832079,
+    "expanded_bytes": 10828228,
+    "platform": "windows-x86_64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "register_panel"
+    },
+    {
+      "type": "trusted_ui",
+      "entry": "qml/Nest.qml"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-nest/actions/runs/47637285050",
+    "build_commit": "ef591af8af813ac53bf06f51e36984ea554d3422"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "maintainer smoke passed, not itemized",
+  "physical_audio": "maintainer smoke passed, not itemized",
+  "maintainer_smoke": {
+    "date": "2026-12-13",
+    "verdict": "passed",
+    "itemized": false,
+    "machine": "maintainer's Windows PC",
+    "host": "not stated",
+    "package": "chilpa-nest-0.5.10-windows-x86_64.zip",
+    "package_sha256": "d1a953d110fd8112c7c3b2982451e227f2fdcce8583a9b7d4a6c6d7d728e6eff",
+    "built_from": "ef591af",
+    "ci_run": 47637285050,
+    "maintainer_words": "Linux x86_64, Mac (Apple Silicon), Windows"
+  },
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.nest",
+      "version": "0.5.10",
+      "platform": "windows-x86_64",
+      "status": "passed",
+      "package": {
+        "file": "chilpa-nest-0.5.10-windows-x86_64.zip",
+        "sha256": "d1a953d110fd8112c7c3b2982451e227f2fdcce8583a9b7d4a6c6d7d728e6eff"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "windows-x86_64",
+        "binary_sha256": null,
+        "system": "Windows 2022Server AMD64",
+        "display": "windows",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "Nest's presentation opens in the real Main window",
+        "the spine panel turns a system dialog path into the selected image",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "presentation_opened": true,
+        "spine_import_from_system_path": true,
+        "presentation": {
+          "opened": true,
+          "display_mode": true,
+          "view": true,
+          "backend": true
+        },
+        "spine": {
+          "panel": true,
+          "can_import": true,
+          "selected": "file:///C:/Windows/Temp/chilpa-host-check-le4g7_0l/home/spine scan.png",
+          "error": ""
+        },
+        "fixture_error": null,
+        "log_failures": [],
+        "nest_interface_failures": [],
+        "nest_interface_warnings": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}
