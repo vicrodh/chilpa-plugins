@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.nest",
+  "plugin_version": "0.5.11",
+  "author": "vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "partial",
+    "date": "2026-12-24",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile"
+    ],
+    "pending": [
+      "the maintainer's own smoke on this platform"
+    ],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-nest",
+    "commit": "c1578263853e0f1d1e3d823cee2d4fdcfbb9a7f8",
+    "tag": "v0.5.11",
+    "tag_commit": "e10b3c6a415304b3a7635412c45b74b39f1758c4"
+  },
+  "package": {
+    "name": "chilpa-nest-0.5.11-macos-x86_64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-nest/releases/download/v0.5.11/chilpa-nest-0.5.11-macos-x86_64.zip",
+    "sha256": "a1a8cabf3947cb0395fe84cf9e4db6507f0cb04240218b20153199db6baee258",
+    "compressed_bytes": 2866872,
+    "expanded_bytes": 7156798,
+    "platform": "macos-x86_64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "register_panel"
+    },
+    {
+      "type": "trusted_ui",
+      "entry": "qml/Nest.qml"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-nest/actions/runs/51685424785",
+    "build_commit": "c1578263853e0f1d1e3d823cee2d4fdcfbb9a7f8"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "not tested",
+  "physical_audio": "not tested",
+  "maintainer_smoke": null,
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.nest",
+      "version": "0.5.11",
+      "platform": "macos-x86_64",
+      "status": "passed",
+      "package": {
+        "file": "chilpa-nest-0.5.11-macos-x86_64.zip",
+        "sha256": "a1a8cabf3947cb0395fe84cf9e4db6507f0cb04240218b20153199db6baee258"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "macos-x86_64",
+        "binary_sha256": null,
+        "system": "Darwin 25.6.0 x86_64",
+        "display": "offscreen",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "Nest's presentation opens in the real Main window",
+        "the spine panel turns a system dialog path into the selected image",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "presentation_opened": true,
+        "spine_import_from_system_path": true,
+        "presentation": {
+          "opened": true,
+          "display_mode": true,
+          "view": true,
+          "backend": true
+        },
+        "spine": {
+          "panel": true,
+          "can_import": true,
+          "selected": "file:///private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/chilpa-host-check-dhov37k_/home/spine scan.png",
+          "error": ""
+        },
+        "fixture_error": null,
+        "log_failures": [],
+        "nest_interface_failures": [],
+        "nest_interface_warnings": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}
