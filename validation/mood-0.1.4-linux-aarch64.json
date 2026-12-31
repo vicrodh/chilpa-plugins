@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.mood",
+  "plugin_version": "0.1.4",
+  "author": "Vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "partial",
+    "date": "2026-12-31",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile"
+    ],
+    "pending": [
+      "the maintainer's own smoke on this platform"
+    ],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-mood",
+    "commit": "84d476be4cca5dd98a46da3162cfd7ca12db7387",
+    "tag": "v0.1.4"
+  },
+  "package": {
+    "name": "chilpa-pg-mood-0.1.4-linux-aarch64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-linux-aarch64.zip",
+    "sha256": "46c03ed06010bcea7a6794e96d96e86beca14bf18fc2e97e31b75f98a335b7df",
+    "compressed_bytes": 38597664,
+    "expanded_bytes": 111066547,
+    "platform": "linux-aarch64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "network",
+      "domains": [
+        "essentia.upf.edu"
+      ]
+    },
+    {
+      "type": "storage"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-mood/actions/runs/52976095144",
+    "build_commit": "84d476be4cca5dd98a46da3162cfd7ca12db7387"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "not tested",
+  "physical_audio": "not tested",
+  "maintainer_smoke": null,
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.mood",
+      "version": "0.1.4",
+      "platform": "linux-aarch64",
+      "status": "passed",
+      "package": {
+        "file": "0.1.4-aarch64-unknown-linux-gnu.zip",
+        "sha256": "46c03ed06010bcea7a6794e96d96e86beca14bf18fc2e97e31b75f98a335b7df"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "linux-aarch64",
+        "binary_sha256": "06786c28a2e79f2d9b14121914f6541fd78daf04b66e798c513eb702889ab299",
+        "system": "Linux 7.0.0-1020-azure aarch64",
+        "display": "offscreen",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "log_failures": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}

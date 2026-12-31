@@ -193,66 +193,85 @@
     {
       "id": "app.chilpa.mood",
       "name": "Mood",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Experimental local mood and similarity analysis with offline models. No audio or analysis results are uploaded. Models download only when enabled; noncommercial model license. Linux, macOS and Windows.",
       "author": "vicrodh",
       "category": "Analysis",
       "repository": "https://github.com/vicrodh/chilpa-pg-mood",
-      "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-x86_64.zip",
-      "sha256": "00ea7492ac8e11bd5a4acf4c57c1032b0b002adcda14f2851e6aa05f4f9de0e5",
+      "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-linux-x86_64.zip",
+      "sha256": "5840a62beb1267f493c46de0bffcda6b57f5a14a9abb60bfd7fe067af32d03b2",
       "api": {
         "min": 1,
         "max": 1
       },
       "packages": {
         "linux-aarch64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-aarch64.zip",
-          "sha256": "3418e3ebb7b9e0b4fe6087e234d38b110e9dfc3f13c6fffc2e4c4d38c81025d5"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-linux-aarch64.zip",
+          "sha256": "46c03ed06010bcea7a6794e96d96e86beca14bf18fc2e97e31b75f98a335b7df",
+          "package_bytes": 38597664
         },
         "linux-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-linux-x86_64.zip",
-          "sha256": "00ea7492ac8e11bd5a4acf4c57c1032b0b002adcda14f2851e6aa05f4f9de0e5"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-linux-x86_64.zip",
+          "sha256": "5840a62beb1267f493c46de0bffcda6b57f5a14a9abb60bfd7fe067af32d03b2",
+          "package_bytes": 41944051
         },
         "macos-aarch64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-macos-aarch64.zip",
-          "sha256": "dd152f47b46299368ee5ce7193c4f28866a7f63080bfdac1d55da2e8170d8003"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-macos-aarch64.zip",
+          "sha256": "947362df6aed1da90d079bdf028b58d15248a6f28fe0fca1a8effb73f24e7224",
+          "package_bytes": 36141283
         },
         "macos-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-macos-x86_64.zip",
-          "sha256": "d986a39f8f740e0dc91fa8965d85701bbcc1198946de0aa77c0700869f7a35d2"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-macos-x86_64.zip",
+          "sha256": "b1a0c85c6e1d2a0b89bbab1a2a5529fce4413c2457fa7c9ded8f7a097a1cd522",
+          "package_bytes": 40895809
         },
         "windows-x86_64": {
-          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.3/chilpa-pg-mood-0.1.3-windows-x86_64.zip",
-          "sha256": "9a7bf749bf3d535ad307873d051301a5aaab655a2ef836ab3b447b53f7571fa4"
+          "package": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-windows-x86_64.zip",
+          "sha256": "58c8a299677ab243987f7b51933e01ea352d43055bde05d3a7bafaac9b922624",
+          "package_bytes": 35115176
         }
       },
       "validation": {
         "project": "Chilpa",
         "status": "partial",
-        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-x86_64.json",
+        "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-linux-x86_64.json",
         "platforms": {
           "linux-aarch64": {
             "status": "partial",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-aarch64.json"
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-linux-aarch64.json"
           },
           "linux-x86_64": {
             "status": "passed",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-linux-x86_64.json"
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-linux-x86_64.json"
           },
           "macos-aarch64": {
-            "status": "passed",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-macos-aarch64.json"
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-macos-aarch64.json"
           },
           "macos-x86_64": {
             "status": "partial",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-macos-x86_64.json"
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-macos-x86_64.json"
           },
           "windows-x86_64": {
-            "status": "passed",
-            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/bfc5eddb277f792f8aca0c8cc8c6a2e62c3f871e/validation/mood-0.1.3-windows-x86_64.json"
+            "status": "partial",
+            "report": "https://raw.githubusercontent.com/vicrodh/chilpa-plugins/2dfd1495f231f5af2819a7ce5e88548ec0d62e9a/validation/mood-0.1.4-windows-x86_64.json"
           }
         }
-      }
+      },
+      "kind": "analyzer",
+      "permissions": [
+        {
+          "type": "network",
+          "domains": [
+            "essentia.upf.edu"
+          ]
+        },
+        {
+          "type": "storage"
+        }
+      ],
+      "package_bytes": 41944051,
+      "extra_bytes": 21112394
     }
   ]
 }

@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "plugin_id": "app.chilpa.mood",
+  "plugin_version": "0.1.4",
+  "author": "Vicrodh",
+  "classification": "official",
+  "validation": {
+    "project": "Chilpa",
+    "status": "passed",
+    "date": "2026-12-31",
+    "scope": [
+      "CI tests and production packaging on the platform's own runner",
+      "the exact package loaded by the released Chilpa host in a disposable profile",
+      "the maintainer's own smoke on this platform"
+    ],
+    "pending": [],
+    "hosts": [
+      {
+        "version": "0.1.4",
+        "backend": "native",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/vicrodh/chilpa-pg-mood",
+    "commit": "84d476be4cca5dd98a46da3162cfd7ca12db7387",
+    "tag": "v0.1.4"
+  },
+  "package": {
+    "name": "chilpa-pg-mood-0.1.4-linux-x86_64.zip",
+    "url": "https://github.com/vicrodh/chilpa-pg-mood/releases/download/v0.1.4/chilpa-pg-mood-0.1.4-linux-x86_64.zip",
+    "sha256": "5840a62beb1267f493c46de0bffcda6b57f5a14a9abb60bfd7fe067af32d03b2",
+    "compressed_bytes": 41944051,
+    "expanded_bytes": 119621613,
+    "platform": "linux-x86_64",
+    "publication": "release"
+  },
+  "contract": {
+    "api_version": 1,
+    "runtime": "process"
+  },
+  "permissions": [
+    {
+      "type": "network",
+      "domains": [
+        "essentia.upf.edu"
+      ]
+    },
+    {
+      "type": "storage"
+    }
+  ],
+  "ci": {
+    "status": "passed",
+    "run": "https://github.com/vicrodh/chilpa-pg-mood/actions/runs/52976095144",
+    "build_commit": "84d476be4cca5dd98a46da3162cfd7ca12db7387"
+  },
+  "exact_package_host_integration": "passed",
+  "live_account_playback": "maintainer smoke passed, not itemized",
+  "physical_audio": "maintainer smoke passed, not itemized",
+  "maintainer_smoke": {
+    "date": "2026-12-31",
+    "verdict": "passed",
+    "itemized": false,
+    "machine": "maintainer's Linux desktop",
+    "host": "not stated",
+    "package": "0.1.4-x86_64-unknown-linux-gnu.zip",
+    "package_sha256": "db5baf1935ce36e89f77175deb355bad93005871a9a23378b1c5956b4725bd69",
+    "built_from": "84d476b",
+    "ci_run": 52899954240,
+    "maintainer_words": "Ya probé Mood 0.1.4, todo bien"
+  },
+  "host_checks": [
+    {
+      "plugin": "app.chilpa.mood",
+      "version": "0.1.4",
+      "platform": "linux-x86_64",
+      "status": "passed",
+      "package": {
+        "file": "0.1.4-x86_64-unknown-linux-gnu.zip",
+        "sha256": "5840a62beb1267f493c46de0bffcda6b57f5a14a9abb60bfd7fe067af32d03b2"
+      },
+      "host": {
+        "version": "0.1.4",
+        "source_commit": "ca04c2b7a443a41814d2c322fa54e1bc85e4b072",
+        "platform": "linux-x86_64",
+        "binary_sha256": "8523d83edf49ca5d76aaae4fd931fa0add7cde4791acd275356577cdbd271d44",
+        "system": "Linux 7.0.0-1020-azure x86_64",
+        "display": "offscreen",
+        "profile": "disposable",
+        "exact_package_installed": true,
+        "approval": "pre-approved for what the manifest asks"
+      },
+      "checks": [
+        "host starts with the package installed",
+        "host starts the package's worker",
+        "worker stays running for 10 s",
+        "installed worker unchanged",
+        "no interface failure in the host log"
+      ],
+      "results": {
+        "worker_started": true,
+        "worker_held": true,
+        "worker_unchanged": true,
+        "log_failures": []
+      },
+      "physical_audio_used": false,
+      "live_account_used": false,
+      "real_profile_modified": false
+    }
+  ]
+}
